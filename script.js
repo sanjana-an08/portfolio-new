@@ -15,6 +15,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initResumePrint();
   initContactForm();
   initScrollReveal();
+  initCommandPalette();
 
   const yearEl = document.getElementById("footer-year");
   if (yearEl) {
@@ -595,4 +596,308 @@ function initScrollReveal() {
   );
 
   elements.forEach((el) => observer.observe(el));
+}
+
+/* ---------- 13. Interactive Command Palette (Ctrl+K / Cmd+K) ---------- */
+function initCommandPalette() {
+  const palette = document.getElementById("cmd-palette");
+  const trigger = document.getElementById("cmd-trigger");
+  const shortcutLabel = document.getElementById("cmd-shortcut-label");
+  const input = document.getElementById("cmd-input");
+  const resultsEl = document.getElementById("cmd-results");
+  const closeBtn = document.getElementById("cmd-close");
+
+  if (!palette || !input || !resultsEl) return;
+
+  const isMac = /Mac|iPhone|iPad|iPod/i.test(navigator.platform || navigator.userAgent);
+  if (shortcutLabel && isMac) {
+    shortcutLabel.textContent = "Cmd+K";
+  }
+
+  const commands = [
+    {
+      id: "jump-projects",
+      group: "Jump to Section",
+      badge: "02",
+      badgeType: "nav",
+      title: "Projects",
+      desc: "AI, Computer Vision, NLP & Data Analytics builds",
+      keywords: "projects ml cv nlp data analytics agrivision scholarsync",
+      hint: "Jump",
+      run: () => jumpToTarget("#projects"),
+    },
+    {
+      id: "jump-research",
+      group: "Jump to Section",
+      badge: "RP",
+      badgeType: "nav",
+      title: "Research Paper",
+      desc: "IJAMRED Vol. 2 & NexaTech interpretable AI publication",
+      keywords: "research paper publication ijamred nexatech bibtex",
+      hint: "Jump",
+      run: () => jumpToTarget("#research-paper"),
+    },
+    {
+      id: "jump-certificates",
+      group: "Jump to Section",
+      badge: "04",
+      badgeType: "nav",
+      title: "Certificates",
+      desc: "NPTEL Elite, DeepLearning.AI ML Specialization & credentials",
+      keywords: "certificates credentials nptel elite coursera kaggle microsoft",
+      hint: "Jump",
+      run: () => jumpToTarget("#certificates"),
+    },
+    {
+      id: "jump-book",
+      group: "Jump to Section",
+      badge: "BK",
+      badgeType: "nav",
+      title: "Book Authorship",
+      desc: "Technical monograph on applied AI, Data Science & neural workflows",
+      keywords: "book author authorship writing publication monograph",
+      hint: "Jump",
+      run: () => jumpToTarget("#book-authorship"),
+    },
+    {
+      id: "jump-resume",
+      group: "Jump to Section",
+      badge: "05",
+      badgeType: "nav",
+      title: "Resume",
+      desc: "Education at KPRCAS, milestones & technical capabilities",
+      keywords: "resume cv education kprcas timeline skills",
+      hint: "Jump",
+      run: () => jumpToTarget("#resume"),
+    },
+    {
+      id: "jump-contact",
+      group: "Jump to Section",
+      badge: "06",
+      badgeType: "nav",
+      title: "Contact",
+      desc: "Direct channels, email copy & message transmission form",
+      keywords: "contact email linkedin github kaggle message",
+      hint: "Jump",
+      run: () => jumpToTarget("#contact"),
+    },
+    {
+      id: "open-resume-pdf",
+      group: "Quick Actions",
+      badge: "PDF",
+      badgeType: "file",
+      title: "Open Resume PDF",
+      desc: "Open ./resume/resume.pdf directly in a new tab",
+      keywords: "open resume pdf cv download file ./resume/resume.pdf",
+      hint: "./resume/resume.pdf",
+      run: () => openAsset("./resume/resume.pdf", "Opening resume.pdf..."),
+    },
+    {
+      id: "open-nexatech-pdf",
+      group: "Quick Actions",
+      badge: "PDF",
+      badgeType: "file",
+      title: "Open NexaTech Research Paper",
+      desc: "Open ./papers/nexatech.pdf directly in a new tab",
+      keywords: "open paper pdf nexatech research ijamred ./papers/nexatech.pdf",
+      hint: "./papers/nexatech.pdf",
+      run: () => openAsset("./papers/nexatech.pdf", "Opening nexatech.pdf..."),
+    },
+    {
+      id: "copy-email",
+      group: "Quick Actions",
+      badge: "@",
+      badgeType: "util",
+      title: "Copy Email Address",
+      desc: "Copy sanjana.an.ai@example.com to clipboard",
+      keywords: "copy email mail contact clipboard",
+      hint: "Copy",
+      run: () => copyText("sanjana.an.ai@example.com", "Email address copied to clipboard."),
+    },
+    {
+      id: "print-resume",
+      group: "Quick Actions",
+      badge: "PR",
+      badgeType: "util",
+      title: "Print / Save Portfolio Resume",
+      desc: "Open print dialog for clean resume export",
+      keywords: "print save export pdf resume",
+      hint: "Print",
+      run: () => setTimeout(() => window.print(), 120),
+    },
+  ];
+
+  let filtered = [...commands];
+  let activeIdx = 0;
+  let lastFocus = null;
+
+  function jumpToTarget(selector) {
+    const target = document.querySelector(selector);
+    if (!target) return;
+    target.scrollIntoView({ behavior: "smooth", block: "start" });
+    target.classList.remove("jump-highlight");
+    void target.offsetWidth;
+    target.classList.add("jump-highlight");
+    setTimeout(() => target.classList.remove("jump-highlight"), 1300);
+  }
+
+  function openAsset(path, message) {
+    window.open(path, "_blank", "noopener,noreferrer");
+    showToast(message);
+  }
+
+  function renderResults() {
+    if (!filtered.length) {
+      resultsEl.innerHTML = '<div class="cmd-empty mono">No matching sections or actions found.</div>';
+      return;
+    }
+
+    let html = "";
+    let lastGroup = "";
+
+    filtered.forEach((cmd, idx) => {
+      if (cmd.group !== lastGroup) {
+        html += `<div class="cmd-group-label">${cmd.group}</div>`;
+        lastGroup = cmd.group;
+      }
+
+      const isActive = idx === activeIdx;
+      html += `
+        <button
+          type="button"
+          class="cmd-item${isActive ? " active" : ""}"
+          role="option"
+          aria-selected="${isActive}"
+          data-cmd-index="${idx}"
+        >
+          <span class="cmd-item__left">
+            <span class="cmd-item__badge cmd-item__badge--${cmd.badgeType}">${cmd.badge}</span>
+            <span class="cmd-item__meta">
+              <span class="cmd-item__title">${cmd.title}</span>
+              <span class="cmd-item__desc">${cmd.desc}</span>
+            </span>
+          </span>
+          <span class="cmd-item__hint">${cmd.hint}</span>
+        </button>
+      `;
+    });
+
+    resultsEl.innerHTML = html;
+
+    resultsEl.querySelectorAll(".cmd-item").forEach((item) => {
+      const idx = Number(item.dataset.cmdIndex);
+      item.addEventListener("mouseenter", () => {
+        if (activeIdx === idx) return;
+        activeIdx = idx;
+        updateActiveRow();
+      });
+      item.addEventListener("click", () => executeCommand(idx));
+    });
+  }
+
+  function updateActiveRow() {
+    const rows = resultsEl.querySelectorAll(".cmd-item");
+    rows.forEach((row) => {
+      const idx = Number(row.dataset.cmdIndex);
+      const active = idx === activeIdx;
+      row.classList.toggle("active", active);
+      row.setAttribute("aria-selected", String(active));
+      if (active) {
+        row.scrollIntoView({ block: "nearest" });
+      }
+    });
+  }
+
+  function filterCommands(query) {
+    const q = query.trim().toLowerCase();
+    if (!q) {
+      filtered = [...commands];
+    } else {
+      filtered = commands.filter((cmd) => {
+        const haystack = `${cmd.title} ${cmd.desc} ${cmd.keywords} ${cmd.group}`.toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+    activeIdx = 0;
+    renderResults();
+  }
+
+  function openPalette() {
+    lastFocus = document.activeElement;
+    palette.classList.remove("hidden");
+    input.value = "";
+    filterCommands("");
+    requestAnimationFrame(() => input.focus());
+  }
+
+  function closePalette() {
+    palette.classList.add("hidden");
+    if (lastFocus && typeof lastFocus.focus === "function") {
+      lastFocus.focus();
+      lastFocus = null;
+    }
+  }
+
+  function executeCommand(idx) {
+    const cmd = filtered[idx];
+    if (!cmd) return;
+    closePalette();
+    cmd.run();
+  }
+
+  if (trigger) {
+    trigger.addEventListener("click", openPalette);
+  }
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", closePalette);
+  }
+
+  palette.addEventListener("click", (event) => {
+    if (event.target === palette) closePalette();
+  });
+
+  input.addEventListener("input", () => {
+    filterCommands(input.value);
+  });
+
+  input.addEventListener("keydown", (event) => {
+    if (!filtered.length) {
+      if (event.key === "Escape") closePalette();
+      return;
+    }
+
+    if (event.key === "ArrowDown") {
+      event.preventDefault();
+      activeIdx = (activeIdx + 1) % filtered.length;
+      updateActiveRow();
+    } else if (event.key === "ArrowUp") {
+      event.preventDefault();
+      activeIdx = (activeIdx - 1 + filtered.length) % filtered.length;
+      updateActiveRow();
+    } else if (event.key === "Enter") {
+      event.preventDefault();
+      executeCommand(activeIdx);
+    } else if (event.key === "Escape") {
+      event.preventDefault();
+      closePalette();
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      if (palette.classList.contains("hidden")) {
+        openPalette();
+      } else {
+        closePalette();
+      }
+      return;
+    }
+
+    if (event.key === "Escape" && !palette.classList.contains("hidden")) {
+      event.preventDefault();
+      closePalette();
+    }
+  });
 }
