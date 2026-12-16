@@ -181,112 +181,132 @@
       </div>
     </section>
 
-    <!-- ================= ABOUT SECTION ================= -->
+    <!-- ================= ABOUT & CORE PROFILE SECTION ================= -->
     <section id="about" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow mono">01 // ABOUT ME</span>
-          <h2 class="section-title">Bridging <span class="text-gradient">Statistical Rigor</span> with Applied AI</h2>
+          <span class="section-eyebrow mono">01 // ABOUT &amp; CORE PROFILE</span>
+          <h2 class="section-title">Academic Rigor Meets <span class="text-gradient">Applied AI Engineering</span></h2>
           <p class="section-desc">
-            Grounded in computer science fundamentals and driven by curiosity about how intelligent algorithms reason over messy real-world data.
+            A structured snapshot aligned with my curriculum vitae &mdash; spanning undergraduate AI &amp; Data Science
+            research, real-time vision tooling, and technical authorship.
           </p>
         </div>
 
         <div class="about-bento">
-          <!-- Narrative Card -->
-          <article class="glass-card spotlight-card about-card about-card--story reveal">
-            <div class="card-badge mono">ACADEMIC PROFILE</div>
-            <h3>Curiosity-Driven Builder at KPRCAS</h3>
-            <p>
-              As a <strong>B.Sc. Computer Science with Artificial Intelligence and Data Science</strong> student at
-              <strong>KPR College of Arts Science and Research, Coimbatore</strong>, I combine mathematical intuition,
-              algorithmic problem-solving, and clean software engineering.
+          <!-- Card 1: Academic Background (7 cols) -->
+          <article class="glass-card spotlight-card about-card about-card--academic reveal">
+            <div class="about-card__top">
+              <span class="card-badge mono">01 // ACADEMIC BACKGROUND</span>
+              <span class="tag tag--cyan mono">KPRCAS &middot; COIMBATORE</span>
+            </div>
+            <h3>B.Sc. Computer Science with Artificial Intelligence &amp; Data Science</h3>
+            <p class="about-institution">
+              <strong>KPR College of Arts Science and Research, Coimbatore</strong>
             </p>
             <p>
-              Whether designing predictive healthcare classifiers, crafting interactive analytics dashboards, or
-              exploring transformer-based NLP pipelines, I care deeply about model interpretability, ethical AI, and
-              translating raw numbers into decisions people can trust.
+              Pursuing an undergraduate specialization centered on machine learning, real-time computer vision,
+              statistical inference, and scalable data engineering &mdash; pairing strong algorithmic foundations with
+              published research and national merit recognition.
             </p>
-            <div class="about-highlights">
-              <div class="highlight-item">
-                <span class="highlight-item__icon accent-cyan" aria-hidden="true">&#9670;</span>
-                <div>
-                  <strong>Data-First Mindset</strong>
-                  <span>Hypothesis testing, feature engineering &amp; clean pipelines</span>
-                </div>
+            <div class="academic-meta-grid">
+              <div class="academic-stat">
+                <span class="academic-stat__label mono">Merit Standing</span>
+                <strong class="academic-stat__value accent-gold">98% National Merit</strong>
               </div>
-              <div class="highlight-item">
-                <span class="highlight-item__icon accent-violet" aria-hidden="true">&#9670;</span>
-                <div>
-                  <strong>Research &amp; Experimentation</strong>
-                  <span>Benchmarking baselines, ablation studies &amp; reproducibility</span>
-                </div>
+              <div class="academic-stat">
+                <span class="academic-stat__label mono">Certification</span>
+                <strong class="academic-stat__value accent-cyan">NPTEL Elite</strong>
               </div>
-              <div class="highlight-item">
-                <span class="highlight-item__icon accent-gold" aria-hidden="true">&#9670;</span>
-                <div>
-                  <strong>Human-Centric Deployment</strong>
-                  <span>Turning notebooks into intuitive web experiences</span>
-                </div>
+              <div class="academic-stat">
+                <span class="academic-stat__label mono">Research Focus</span>
+                <strong class="academic-stat__value accent-violet">Real-Time CV &amp; AI</strong>
               </div>
             </div>
           </article>
 
-          <!-- Interactive Tech Matrix Card -->
-          <article class="glass-card spotlight-card about-card about-card--skills reveal">
+          <!-- Card 3: Book Authorship (5 cols) -->
+          <article id="book-authorship" class="glass-card spotlight-card about-card about-card--book reveal">
+            <div class="about-card__top">
+              <span class="card-badge mono accent-gold">02 // BOOK AUTHORSHIP</span>
+              <span class="tag tag--gold mono">ELITE WORLD RECORD</span>
+            </div>
+            <h3>The AI Engineer&rsquo;s Handbook</h3>
+            <p class="book-meta mono">10-Chapter Academic Reference Book</p>
+            <p>
+              Authored the <strong>10-chapter academic reference book</strong> <em>The AI Engineer&rsquo;s Handbook</em>,
+              created as part of an <strong>Elite World Record</strong> institutional publishing initiative &mdash;
+              distilling core machine learning workflows, neural architectures, and applied data science practices.
+            </p>
+            <div class="book-pill-row">
+              <span class="tech-tag mono">10 Chapters</span>
+              <span class="tech-tag mono">Technical Author</span>
+              <span class="tech-tag mono">Institutional Record</span>
+            </div>
+          </article>
+
+          <!-- Card 2: Technical Stack (8 cols) -->
+          <article class="glass-card spotlight-card about-card about-card--stack reveal">
             <div class="skills-header">
               <div>
-                <div class="card-badge mono">TECHNICAL ARSENAL</div>
-                <h3>Tools, Frameworks &amp; Languages</h3>
+                <div class="card-badge mono">03 // TECHNICAL STACK</div>
+                <h3>Core Languages, Vision &amp; Engineering Tools</h3>
               </div>
-              <div class="filter-pills" role="group" aria-label="Filter skills by category">
+              <div class="filter-pills" role="group" aria-label="Filter technical stack">
                 <button type="button" class="filter-pill active" data-skill-filter="all">All</button>
-                <button type="button" class="filter-pill" data-skill-filter="ai">AI / ML</button>
-                <button type="button" class="filter-pill" data-skill-filter="data">Data</button>
-                <button type="button" class="filter-pill" data-skill-filter="dev">Dev</button>
+                <button type="button" class="filter-pill" data-skill-filter="ai">AI &amp; Vision</button>
+                <button type="button" class="filter-pill" data-skill-filter="core">Core &amp; Data</button>
+                <button type="button" class="filter-pill" data-skill-filter="web">Web &amp; VCS</button>
               </div>
             </div>
 
             <div class="skills-grid" id="skills-grid">
-              <div class="skill-chip" data-skill-cat="ai dev"><span class="dot dot--cyan"></span><span class="mono">Python</span></div>
-              <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--cyan"></span><span class="mono">Scikit-Learn</span></div>
-              <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--violet"></span><span class="mono">TensorFlow / Keras</span></div>
-              <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--violet"></span><span class="mono">PyTorch</span></div>
-              <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--gold"></span><span class="mono">Hugging Face NLP</span></div>
+              <div class="skill-chip" data-skill-cat="ai core"><span class="dot dot--cyan"></span><span class="mono">Python</span></div>
+              <div class="skill-chip" data-skill-cat="core"><span class="dot dot--violet"></span><span class="mono">C Programming</span></div>
+              <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--gold"></span><span class="mono">YOLOv8</span></div>
               <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--cyan"></span><span class="mono">OpenCV</span></div>
-              <div class="skill-chip" data-skill-cat="data"><span class="dot dot--cyan"></span><span class="mono">Pandas &amp; NumPy</span></div>
-              <div class="skill-chip" data-skill-cat="data"><span class="dot dot--gold"></span><span class="mono">SQL / PostgreSQL</span></div>
-              <div class="skill-chip" data-skill-cat="data"><span class="dot dot--violet"></span><span class="mono">Power BI / Tableau</span></div>
-              <div class="skill-chip" data-skill-cat="data"><span class="dot dot--cyan"></span><span class="mono">Matplotlib &amp; Seaborn</span></div>
-              <div class="skill-chip" data-skill-cat="data"><span class="dot dot--gold"></span><span class="mono">Statistical Modeling</span></div>
-              <div class="skill-chip" data-skill-cat="dev"><span class="dot dot--violet"></span><span class="mono">HTML / CSS / JS</span></div>
-              <div class="skill-chip" data-skill-cat="dev"><span class="dot dot--cyan"></span><span class="mono">FastAPI / Streamlit</span></div>
-              <div class="skill-chip" data-skill-cat="dev"><span class="dot dot--gold"></span><span class="mono">Git &amp; GitHub</span></div>
-              <div class="skill-chip" data-skill-cat="dev"><span class="dot dot--violet"></span><span class="mono">Jupyter / Colab</span></div>
+              <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--violet"></span><span class="mono">PyTorch</span></div>
+              <div class="skill-chip" data-skill-cat="core"><span class="dot dot--gold"></span><span class="mono">Data Analysis</span></div>
+              <div class="skill-chip" data-skill-cat="web"><span class="dot dot--cyan"></span><span class="mono">HTML/CSS</span></div>
+              <div class="skill-chip" data-skill-cat="web"><span class="dot dot--violet"></span><span class="mono">Git/GitHub</span></div>
             </div>
           </article>
 
-          <!-- Quick Info Pillar Cards -->
-          <article class="glass-card spotlight-card about-card about-card--focus reveal">
-            <div class="card-badge mono">DOMAIN FOCUS</div>
-            <ul class="focus-list">
-              <li>
-                <span class="mono accent-cyan">01</span>
-                <span>Predictive Analytics &amp; Feature Engineering</span>
-              </li>
-              <li>
-                <span class="mono accent-violet">02</span>
-                <span>Computer Vision &amp; Medical Imaging</span>
-              </li>
-              <li>
-                <span class="mono accent-gold">03</span>
-                <span>Natural Language Processing &amp; RAG</span>
-              </li>
-              <li>
-                <span class="mono accent-cyan">04</span>
-                <span>Explainable AI (SHAP / LIME)</span>
-              </li>
-            </ul>
+          <!-- Card 4: Direct Resume Preview & Download (4 cols) -->
+          <article class="glass-card spotlight-card about-card about-card--resume reveal">
+            <div class="about-card__top">
+              <span class="card-badge mono">04 // CURRICULUM VITAE</span>
+              <span class="tag tag--violet mono">PDF</span>
+            </div>
+            <h3>Resume &amp; Credentials</h3>
+            <p>
+              Access the complete academic record, project benchmarks, research citations, and certifications directly.
+            </p>
+            <div class="resume-card-actions">
+              <a
+                href="./resume/resume.pdf"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn--primary btn--full"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                  <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
+                </svg>
+                <span>Preview Resume</span>
+              </a>
+              <a
+                href="./resume/resume.pdf"
+                download="Sanjana_AN_Resume.pdf"
+                class="btn btn--glass btn--full"
+              >
+                <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Download PDF</span>
+              </a>
+            </div>
+            <span class="mono resume-file-hint">Source: ./resume/resume.pdf</span>
           </article>
         </div>
       </div>
@@ -533,32 +553,32 @@
             </div>
           </article>
 
-          <article id="book-authorship" class="glass-card spotlight-card pub-card reveal">
+          <article class="glass-card spotlight-card pub-card reveal">
             <div class="pub-card__aside">
               <span class="pub-year mono">2025</span>
               <span class="pub-status mono tag tag--violet">BOOK AUTHORSHIP</span>
             </div>
             <div class="pub-card__content">
               <h3 class="pub-card__title">
-                Technical Authorship: Practical Foundations of Applied AI, Data Science &amp; Neural Workflows
+                The AI Engineer&rsquo;s Handbook (10-Chapter Academic Reference Book)
               </h3>
               <p class="pub-card__authors mono">
-                Authored by <strong>Sanjana A N</strong> &middot; Technical Monograph &amp; Student Companion
+                Authored by <strong>Sanjana A N</strong> &middot; Elite World Record Institutional Publishing Initiative
               </p>
               <p class="pub-card__abstract">
-                Structured technical guide bridging foundational statistics, Python data wrangling, supervised
-                learning algorithms, and hands-on computer vision architectures for undergraduate AI &amp; DS learners.
+                Comprehensive 10-chapter academic reference guiding learners through Python foundations, statistical
+                data analysis, supervised &amp; deep learning architectures, and practical computer vision pipelines.
               </p>
               <div class="pub-card__actions">
                 <div class="tag-row">
-                  <span class="tech-tag mono">Book Author</span>
-                  <span class="tech-tag mono">AI &amp; Data Science</span>
-                  <span class="tech-tag mono">Technical Writing</span>
+                  <span class="tech-tag mono">10 Chapters</span>
+                  <span class="tech-tag mono">Elite World Record</span>
+                  <span class="tech-tag mono">Academic Reference</span>
                 </div>
                 <button
                   type="button"
                   class="btn btn--glass btn--sm copy-bibtex"
-                  data-bibtex="@book{sanjana2025appliedai, title={Practical Foundations of Applied AI, Data Science and Neural Workflows}, author={Sanjana A N}, year={2025}}"
+                  data-bibtex="@book{sanjana2025aihandbook, title={The AI Engineer's Handbook}, author={Sanjana A N}, note={10-Chapter Academic Reference Book, Elite World Record Institutional Publishing Initiative}, year={2025}}"
                 >
                   Copy Citation
                 </button>
