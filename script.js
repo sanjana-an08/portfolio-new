@@ -8,6 +8,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initPortraitFallback();
   initNavigation();
   initSpotlightCards();
+  initCardTilt();
   initSkillFilter();
   initProjectFilter();
   initProjectDrawers();
@@ -124,7 +125,7 @@ function initNeuralCanvas() {
   drawFrame();
 }
 
-/* ---------- 2. Sticky Navbar, Scroll Progress & Scrollspy ---------- */
+/* ---------- 2. Sticky Navbar, Scroll Progress & Active Section Indicator ---------- */
 function initNavigation() {
   const header = document.getElementById("site-header");
   const progress = document.getElementById("scroll-progress");
@@ -133,6 +134,39 @@ function initNavigation() {
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
   const sections = Array.from(document.querySelectorAll("main section[id]"));
 
+  let indicator = null;
+  if (menu) {
+    indicator = document.createElement("span");
+    indicator.className = "nav-active-indicator";
+    indicator.setAttribute("aria-hidden", "true");
+    menu.appendChild(indicator);
+  }
+
+  function moveIndicator(activeLink) {
+    if (!indicator || !menu || !activeLink || window.innerWidth <= 860) {
+      if (indicator) indicator.classList.remove("ready");
+      return;
+    }
+
+    const menuRect = menu.getBoundingClientRect();
+    const linkRect = activeLink.getBoundingClientRect();
+    const offsetLeft = linkRect.left - menuRect.left;
+
+    indicator.style.width = `${linkRect.width}px`;
+    indicator.style.transform = `translateX(${offsetLeft}px)`;
+    indicator.classList.add("ready");
+  }
+
+  function setActiveSection(id) {
+    let activeLink = null;
+    navLinks.forEach((link) => {
+      const isMatch = link.dataset.section === id;
+      link.classList.toggle("active", isMatch);
+      if (isMatch) activeLink = link;
+    });
+    moveIndicator(activeLink);
+  }
+
   function updateScrollUI() {
     const scrollTop = window.scrollY;
     const docHeight = document.documentElement.scrollHeight - window.innerHeight;
@@ -140,10 +174,19 @@ function initNavigation() {
 
     if (progress) progress.style.width = `${pct}%`;
     if (header) header.classList.toggle("scrolled", scrollTop > 20);
+
+    if (docHeight > 0 && scrollTop >= docHeight - 24 && sections.length) {
+      setActiveSection(sections[sections.length - 1].getAttribute("id"));
+    } else if (scrollTop < 80 && sections.length) {
+      setActiveSection(sections[0].getAttribute("id"));
+    }
   }
 
   window.addEventListener("scroll", updateScrollUI, { passive: true });
-  updateScrollUI();
+  window.addEventListener("resize", () => {
+    const current = navLinks.find((l) => l.classList.contains("active"));
+    if (current) moveIndicator(current);
+  });
 
   if (toggle && menu) {
     toggle.addEventListener("click", () => {
@@ -155,6 +198,9 @@ function initNavigation() {
       link.addEventListener("click", () => {
         menu.classList.remove("open");
         toggle.setAttribute("aria-expanded", "false");
+        if (link.dataset.section) {
+          setActiveSection(link.dataset.section);
+        }
       });
     });
   }
@@ -164,15 +210,14 @@ function initNavigation() {
       entries.forEach((entry) => {
         if (!entry.isIntersecting) return;
         const id = entry.target.getAttribute("id");
-        navLinks.forEach((link) => {
-          link.classList.toggle("active", link.dataset.section === id);
-        });
+        setActiveSection(id);
       });
     },
-    { rootMargin: "-42% 0px -48% 0px" }
+    { rootMargin: "-38% 0px -48% 0px", threshold: 0.05 }
   );
 
   sections.forEach((section) => spy.observe(section));
+  requestAnimationFrame(updateScrollUI);
 }
 
 /* ---------- 3. Cursor Spotlight Effect on Glass Cards ---------- */
@@ -185,6 +230,39 @@ function initSpotlightCards() {
       const y = ((event.clientY - rect.top) / rect.height) * 100;
       card.style.setProperty("--mouse-x", `${x}%`);
       card.style.setProperty("--mouse-y", `${y}%`);
+    });
+  });
+}
+
+/* ---------- 3b. Subtle 3D Tilt on Project & Publication Cards ---------- */
+function initCardTilt() {
+  const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const isCoarsePointer = window.matchMedia("(pointer: coarse)").matches;
+  if (prefersReducedMotion || isCoarsePointer) return;
+
+  const cards = document.querySelectorAll(".project-card, .pub-card");
+  const maxTilt = 3.5;
+
+  cards.forEach((card) => {
+    card.addEventListener("mousemove", (event) => {
+      const rect = card.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const relX = (event.clientX - rect.left) / rect.width - 0.5;
+      const relY = (event.clientY - rect.top) / rect.height - 0.5;
+
+      const tiltY = (relX * maxTilt * 2).toFixed(2);
+      const tiltX = (-relY * maxTilt * 2).toFixed(2);
+
+      card.style.setProperty("--tilt-x", `${tiltX}deg`);
+      card.style.setProperty("--tilt-y", `${tiltY}deg`);
+      card.style.setProperty("--lift-y", "-4px");
+    });
+
+    card.addEventListener("mouseleave", () => {
+      card.style.setProperty("--tilt-x", "0deg");
+      card.style.setProperty("--tilt-y", "0deg");
+      card.style.setProperty("--lift-y", "0px");
     });
   });
 }
@@ -695,6 +773,16 @@ function initScrollReveal() {
     return;
   }
 
+  // Subtle staggered cascade within grids/lists (0ms..180ms)
+  const parentCounts = new WeakMap();
+  elements.forEach((el) => {
+    const parent = el.parentElement;
+    if (!parent) return;
+    const idx = parentCounts.get(parent) || 0;
+    parentCounts.set(parent, idx + 1);
+    el.style.setProperty("--reveal-delay", `${Math.min(idx, 3) * 55}ms`);
+  });
+
   const observer = new IntersectionObserver(
     (entries, obs) => {
       entries.forEach((entry) => {
@@ -704,7 +792,7 @@ function initScrollReveal() {
         }
       });
     },
-    { threshold: 0.12 }
+    { threshold: 0.1, rootMargin: "0px 0px -24px 0px" }
   );
 
   elements.forEach((el) => observer.observe(el));
