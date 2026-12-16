@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta
+    name="description"
+    content="Portfolio of Sanjana A N — B.Sc. Computer Science with Artificial Intelligence and Data Science at KPR College of Arts Science and Research, Coimbatore."
+  />
+  <title>Sanjana A N | AI &amp; Data Science Portfolio</title>
+
+  <!-- Google Fonts: Space Grotesk, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Neural Canvas & Background Grid -->
+  <canvas id="neural-canvas" aria-hidden="true"></canvas>
+  <div class="bg-grid" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--cyan" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--violet" aria-hidden="true"></div>
+  <div class="ambient-glow ambient-glow--gold" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Indicator -->
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+
+  <!-- Sticky Glass Navigation Bar -->
+  <header class="site-header" id="site-header">
+    <nav class="navbar container" aria-label="Primary Navigation">
+      <a href="#home" class="brand" aria-label="Sanjana A N Home">
+        <span class="brand__mark" aria-hidden="true">SN</span>
+        <span class="brand__text">
+          <span class="brand__name">Sanjana A N</span>
+          <span class="brand__tag mono">AI &amp; DS</span>
+        </span>
+      </a>
+
+      <button
+        class="nav-toggle"
+        id="nav-toggle"
+        type="button"
+        aria-expanded="false"
+        aria-controls="nav-menu"
+        aria-label="Toggle navigation menu"
+      >
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <ul class="nav-menu" id="nav-menu">
+        <li><a href="#home" class="nav-link active" data-section="home">Home</a></li>
+        <li><a href="#about" class="nav-link" data-section="about">About</a></li>
+        <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
+        <li><a href="#publications" class="nav-link" data-section="publications">Publications</a></li>
+        <li><a href="#certificates" class="nav-link" data-section="certificates">Certificates</a></li>
+        <li><a href="#resume" class="nav-link" data-section="resume">Resume</a></li>
+        <li><a href="#contact" class="nav-link nav-link--cta" data-section="contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= HERO SECTION ================= -->
+    <section id="home" class="section hero">
+      <div class="container hero__grid">
+        <div class="hero__content reveal">
+          <div class="status-pill">
+            <span class="status-pill__dot" aria-hidden="true"></span>
+            <span class="mono">B.Sc. CS (AI &amp; DS) &middot; KPRCAS, Coimbatore</span>
+          </div>
+
+          <h1 class="hero__title">
+            Engineering <span class="text-gradient">Intelligent Systems</span> &amp;
+            <span class="text-gold-glow">Data Narratives</span>.
+          </h1>
+
+          <p class="hero__subtitle">
+            I&rsquo;m <strong>Sanjana A N</strong>, an undergraduate researcher and developer pursuing
+            <strong>B.Sc. Computer Science with Artificial Intelligence and Data Science</strong> at
+            <strong>KPR College of Arts Science and Research, Coimbatore</strong>. I turn complex
+            datasets into interpretable models, human-centric AI tools, and crisp visual insights.
+          </p>
+
+          <div class="hero__role-line">
+            <span class="mono role-prefix">&gt;_ current_focus:</span>
+            <span class="mono role-typed" id="role-typed">Machine Learning &amp; Predictive Modeling</span>
+            <span class="cursor-blink" aria-hidden="true">|</span>
+          </div>
+
+          <div class="hero__actions">
+            <a href="#projects" class="btn btn--primary">
+              <span>Explore Projects</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </a>
+            <a href="#resume" class="btn btn--glass">
+              <span>View Resume</span>
+            </a>
+            <a href="#contact" class="btn btn--ghost">
+              <span>Get in Touch</span>
+            </a>
+          </div>
+
+          <div class="hero__metrics">
+            <div class="metric-chip glass-card">
+              <span class="metric-chip__value mono">AI + DS</span>
+              <span class="metric-chip__label">Core Specialization</span>
+            </div>
+            <div class="metric-chip glass-card">
+              <span class="metric-chip__value mono">Python &middot; ML</span>
+              <span class="metric-chip__label">Primary Stack</span>
+            </div>
+            <div class="metric-chip glass-card">
+              <span class="metric-chip__value mono">Coimbatore</span>
+              <span class="metric-chip__label">Tamil Nadu, India</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Creative Interactive AI Telemetry Console -->
+        <aside class="hero__visual reveal" aria-label="Interactive AI Profile Telemetry">
+          <div class="telemetry-card glass-card spotlight-card">
+            <div class="telemetry-card__header">
+              <div class="window-dots" aria-hidden="true">
+                <span></span><span></span><span></span>
+              </div>
+              <span class="mono telemetry-card__filename">sanjana_model.summary()</span>
+              <div class="telemetry-tabs" role="tablist" aria-label="Telemetry view mode">
+                <button
+                  type="button"
+                  class="telemetry-tab active"
+                  data-telemetry-view="visual"
+                  role="tab"
+                  aria-selected="true"
+                >
+                  Visual
+                </button>
+                <button
+                  type="button"
+                  class="telemetry-tab"
+                  data-telemetry-view="json"
+                  role="tab"
+                  aria-selected="false"
+                >
+                  JSON
+                </button>
+              </div>
+            </div>
+
+            <!-- Visual Telemetry View -->
+            <div class="telemetry-body" id="telemetry-visual">
+              <div class="profile-orbit">
+                <div class="orbit-ring orbit-ring--outer" aria-hidden="true"></div>
+                <div class="orbit-ring orbit-ring--inner" aria-hidden="true"></div>
+                <div class="avatar-core">
+                  <span class="avatar-core__initials">SAN</span>
+                  <span class="avatar-core__sub mono">v2026.AI</span>
+                </div>
+                <span class="orbit-node orbit-node--cyan mono">NLP</span>
+                <span class="orbit-node orbit-node--violet mono">CV</span>
+                <span class="orbit-node orbit-node--gold mono">EDA</span>
+              </div>
+
+              <div class="telemetry-stats">
+                <div class="telemetry-stat">
+                  <div class="telemetry-stat__top">
+                    <span class="mono">Machine Learning</span>
+                    <span class="mono accent-cyan">92%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill progress-fill--cyan" style="--target-width: 92%"></div>
+                  </div>
+                </div>
+                <div class="telemetry-stat">
+                  <div class="telemetry-stat__top">
+                    <span class="mono">Data Analytics &amp; Visualization</span>
+                    <span class="mono accent-violet">89%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill progress-fill--violet" style="--target-width: 89%"></div>
+                  </div>
+                </div>
+                <div class="telemetry-stat">
+                  <div class="telemetry-stat__top">
+                    <span class="mono">Deep Learning &amp; Neural Nets</span>
+                    <span class="mono accent-gold">85%</span>
+                  </div>
+                  <div class="progress-track">
+                    <div class="progress-fill progress-fill--gold" style="--target-width: 85%"></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="sparkline-box">
+                <div class="sparkline-box__head">
+                  <span class="mono">Learning Momentum</span>
+                  <span class="mono badge-gold">Active Research</span>
+                </div>
+                <svg class="sparkline-svg" viewBox="0 0 320 68" fill="none" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="sparkGrad" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="#38BDF8" />
+                      <stop offset="55%" stop-color="#818CF8" />
+                      <stop offset="100%" stop-color="#F59E0B" />
+                    </linearGradient>
+                    <linearGradient id="sparkArea" x1="0" y1="0" x2="0" y2="68" gradientUnits="userSpaceOnUse">
+                      <stop offset="0%" stop-color="rgba(56,189,248,0.28)" />
+                      <stop offset="100%" stop-color="rgba(56,189,248,0)" />
+                    </linearGradient>
+                  </defs>
+                  <path
+                    d="M4 54 C 36 52, 48 38, 76 42 C 104 46, 118 26, 148 28 C 178 30, 194 14, 226 18 C 254 22, 278 8, 316 6 L 316 66 L 4 66 Z"
+                    fill="url(#sparkArea)"
+                  />
+                  <path
+                    d="M4 54 C 36 52, 48 38, 76 42 C 104 46, 118 26, 148 28 C 178 30, 194 14, 226 18 C 254 22, 278 8, 316 6"
+                    stroke="url(#sparkGrad)"
+                    stroke-width="2.5"
+                    stroke-linecap="round"
+                  />
+                  <circle cx="316" cy="6" r="4" fill="#F59E0B" />
+                </svg>
+              </div>
+            </div>
+
+            <!-- JSON Code Telemetry View -->
+            <div class="telemetry-body telemetry-code hidden" id="telemetry-json">
+              <pre class="mono"><code>{
+  <span class="code-key">"scholar"</span>: <span class="code-str">"Sanjana A N"</span>,
+  <span class="code-key">"degree"</span>: <span class="code-str">"B.Sc. CS (AI &amp; Data Science)"</span>,
+  <span class="code-key">"institution"</span>: <span class="code-str">"KPR College of Arts Science &amp; Research"</span>,
+  <span class="code-key">"location"</span>: <span class="code-str">"Coimbatore, IN"</span>,
+  <span class="code-key">"domains"</span>: [
+    <span class="code-str">"Supervised &amp; Unsupervised ML"</span>,
+    <span class="code-str">"Computer Vision"</span>,
+    <span class="code-str">"Natural Language Processing"</span>,
+    <span class="code-str">"Statistical Data Storytelling"</span>
+  ],
+  <span class="code-key">"open_to"</span>: [<span class="code-str">"Internships"</span>, <span class="code-str">"Research"</span>, <span class="code-str">"AI Projects"</span>]
+}</code></pre>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= ABOUT SECTION ================= -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono">01 // ABOUT ME</span>
+          <h2 class="section-title">Bridging <span class="text-gradient">Statistical Rigor</span> with Applied AI</h2>
+          <p class="section-desc">
+            Grounded in computer science fundamentals and driven by curiosity about how intelligent algorithms reason over messy real-world data.
+          </p>
+        </div>
+
+        <div class="about-bento">
+          <!-- Narrative Card -->
+          <article class="glass-card spotlight-card about-card about-card--story reveal">
+            <div class="card-badge mono">ACADEMIC PROFILE</div>
+            <h3>Curiosity-Driven Builder at KPRCAS</h3>
+            <p>
+              As a <strong>B.Sc. Computer Science with Artificial Intelligence and Data Science</strong> student at
+              <strong>KPR College of Arts Science and Research, Coimbatore</strong>, I combine mathematical intuition,
+              algorithmic problem-solving, and clean software engineering.
+            </p>
+            <p>
+              Whether designing predictive healthcare classifiers, crafting interactive analytics dashboards, or
+              exploring transformer-based NLP pipelines, I care deeply about model interpretability, ethical AI, and
+              translating raw numbers into decisions people can trust.
+            </p>
+            <div class="about-highlights">
+              <div class="highlight-item">
+                <span class="highlight-item__icon accent-cyan" aria-hidden="true">&#9670;</span>
+                <div>
+                  <strong>Data-First Mindset</strong>
+                  <span>Hypothesis testing, feature engineering &amp; clean pipelines</span>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-item__icon accent-violet" aria-hidden="true">&#9670;</span>
+                <div>
+                  <strong>Research &amp; Experimentation</strong>
+                  <span>Benchmarking baselines, ablation studies &amp; reproducibility</span>
+                </div>
+              </div>
+              <div class="highlight-item">
+                <span class="highlight-item__icon accent-gold" aria-hidden="true">&#9670;</span>
+                <div>
+                  <strong>Human-Centric Deployment</strong>
+                  <span>Turning notebooks into intuitive web experiences</span>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Interactive Tech Matrix Card -->
+          <article class="glass-card spotlight-card about-card about-card--skills reveal">
+            <div class="skills-header">
+              <div>
+                <div class="card-badge mono">TECHNICAL ARSENAL</div>
+                <h3>Tools, Frameworks &amp; Languages</h3>
+              </div>
+              <div class="filter-pills" role="group" aria-label="Filter skills by category">
+                <button type="button" class="filter-pill active" data-skill-filter="all">All</button>
+                <button type="button" class="filter-pill" data-skill-filter="ai">AI / ML</button>
+                <button type="button" class="filter-pill" data-skill-filter="data">Data</button>
+                <button type="button" class="filter-pill" data-skill-filter="dev">Dev</button>
+              </div>
+            </div>
+
+            <div class="skills-grid" id="skills-grid">
+              <div class="skill-chip" data-skill-cat="ai dev"><span class="dot dot--cyan"></span><span class="mono">Python</span></div>
+              <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--cyan"></span><span class="mono">Scikit-Learn</span></div>
+              <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--violet"></span><span class="mono">TensorFlow / Keras</span></div>
+              <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--violet"></span><span class="mono">PyTorch</span></div>
+              <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--gold"></span><span class="mono">Hugging Face NLP</span></div>
+              <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--cyan"></span><span class="mono">OpenCV</span></div>
+              <div class="skill-chip" data-skill-cat="data"><span class="dot dot--cyan"></span><span class="mono">Pandas &amp; NumPy</span></div>
+              <div class="skill-chip" data-skill-cat="data"><span class="dot dot--gold"></span><span class="mono">SQL / PostgreSQL</span></div>
+              <div class="skill-chip" data-skill-cat="data"><span class="dot dot--violet"></span><span class="mono">Power BI / Tableau</span></div>
+              <div class="skill-chip" data-skill-cat="data"><span class="dot dot--cyan"></span><span class="mono">Matplotlib &amp; Seaborn</span></div>
+              <div class="skill-chip" data-skill-cat="data"><span class="dot dot--gold"></span><span class="mono">Statistical Modeling</span></div>
+              <div class="skill-chip" data-skill-cat="dev"><span class="dot dot--violet"></span><span class="mono">HTML / CSS / JS</span></div>
+              <div class="skill-chip" data-skill-cat="dev"><span class="dot dot--cyan"></span><span class="mono">FastAPI / Streamlit</span></div>
+              <div class="skill-chip" data-skill-cat="dev"><span class="dot dot--gold"></span><span class="mono">Git &amp; GitHub</span></div>
+              <div class="skill-chip" data-skill-cat="dev"><span class="dot dot--violet"></span><span class="mono">Jupyter / Colab</span></div>
+            </div>
+          </article>
+
+          <!-- Quick Info Pillar Cards -->
+          <article class="glass-card spotlight-card about-card about-card--focus reveal">
+            <div class="card-badge mono">DOMAIN FOCUS</div>
+            <ul class="focus-list">
+              <li>
+                <span class="mono accent-cyan">01</span>
+                <span>Predictive Analytics &amp; Feature Engineering</span>
+              </li>
+              <li>
+                <span class="mono accent-violet">02</span>
+                <span>Computer Vision &amp; Medical Imaging</span>
+              </li>
+              <li>
+                <span class="mono accent-gold">03</span>
+                <span>Natural Language Processing &amp; RAG</span>
+              </li>
+              <li>
+                <span class="mono accent-cyan">04</span>
+                <span>Explainable AI (SHAP / LIME)</span>
+              </li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS SECTION ================= -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="section-eyebrow mono">02 // SELECTED PROJECTS</span>
+            <h2 class="section-title">Applied <span class="text-gradient">AI &amp; Data Science</span> Builds</h2>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter projects by category">
+            <button type="button" class="filter-pill active" data-project-filter="all">All</button>
+            <button type="button" class="filter-pill" data-project-filter="ml">Machine Learning</button>
+            <button type="button" class="filter-pill" data-project-filter="cv">Computer Vision</button>
+            <button type="button" class="filter-pill" data-project-filter="nlp">NLP &amp; GenAI</button>
+            <button type="button" class="filter-pill" data-project-filter="ds">Data Analytics</button>
+          </div>
+        </div>
+
+        <div class="projects-grid" id="projects-grid">
+          <!-- Project 1 -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="ml">
+            <div class="project-card__visual project-visual--cyan">
+              <div class="visual-grid-overlay"></div>
+              <span class="project-metric mono">F1-Score: 0.94</span>
+              <svg class="project-svg" viewBox="0 0 180 70" fill="none" aria-hidden="true">
+                <polyline points="8,56 38,44 68,48 98,26 128,30 168,12" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="98" cy="26" r="4" fill="#38BDF8"/>
+                <circle cx="168" cy="12" r="4.5" fill="#F59E0B"/>
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="mono tag tag--cyan">MACHINE LEARNING</span>
+                <span class="mono project-year">2026</span>
+              </div>
+              <h3 class="project-card__title">Explainable Early Risk Triage Engine</h3>
+              <p class="project-card__desc">
+                Gradient-boosted clinical risk prediction pipeline pairing XGBoost with SHAP feature attributions so
+                practitioners can audit every risk factor behind a prediction.
+              </p>
+              <div class="tag-row">
+                <span class="tech-tag mono">Python</span>
+                <span class="tech-tag mono">XGBoost</span>
+                <span class="tech-tag mono">SHAP</span>
+                <span class="tech-tag mono">Streamlit</span>
+              </div>
+              <div class="project-card__footer">
+                <button
+                  type="button"
+                  class="btn-link inspect-project"
+                  data-project-id="risk-triage"
+                >
+                  Inspect Architecture &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 2 -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="cv">
+            <div class="project-card__visual project-visual--violet">
+              <div class="visual-grid-overlay"></div>
+              <span class="project-metric mono">mAP@50: 91.2%</span>
+              <svg class="project-svg" viewBox="0 0 180 70" fill="none" aria-hidden="true">
+                <rect x="26" y="14" width="52" height="42" rx="4" stroke="#818CF8" stroke-width="2" stroke-dasharray="4 3"/>
+                <rect x="94" y="18" width="60" height="36" rx="4" stroke="#38BDF8" stroke-width="2"/>
+                <circle cx="52" cy="35" r="8" stroke="#F59E0B" stroke-width="2"/>
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="mono tag tag--violet">COMPUTER VISION</span>
+                <span class="mono project-year">2026</span>
+              </div>
+              <h3 class="project-card__title">AgriVision Leaf Pathology Detector</h3>
+              <p class="project-card__desc">
+                Lightweight CNN + transfer learning vision classifier built for real-time crop disease screening on
+                mobile-captured leaf imagery with Grad-CAM visual heatmaps.
+              </p>
+              <div class="tag-row">
+                <span class="tech-tag mono">PyTorch</span>
+                <span class="tech-tag mono">OpenCV</span>
+                <span class="tech-tag mono">MobileNetV3</span>
+                <span class="tech-tag mono">Grad-CAM</span>
+              </div>
+              <div class="project-card__footer">
+                <button
+                  type="button"
+                  class="btn-link inspect-project"
+                  data-project-id="agrivision"
+                >
+                  Inspect Architecture &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 3 -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="nlp">
+            <div class="project-card__visual project-visual--gold">
+              <div class="visual-grid-overlay"></div>
+              <span class="project-metric mono">Latency: 1.1s</span>
+              <svg class="project-svg" viewBox="0 0 180 70" fill="none" aria-hidden="true">
+                <circle cx="34" cy="35" r="10" stroke="#F59E0B" stroke-width="2"/>
+                <circle cx="90" cy="20" r="9" stroke="#818CF8" stroke-width="2"/>
+                <circle cx="90" cy="50" r="9" stroke="#38BDF8" stroke-width="2"/>
+                <circle cx="146" cy="35" r="10" stroke="#F59E0B" stroke-width="2"/>
+                <line x1="44" y1="32" x2="81" y2="21" stroke="rgba(248,250,252,0.45)" stroke-width="1.5"/>
+                <line x1="44" y1="38" x2="81" y2="49" stroke="rgba(248,250,252,0.45)" stroke-width="1.5"/>
+                <line x1="99" y1="21" x2="136" y2="32" stroke="rgba(248,250,252,0.45)" stroke-width="1.5"/>
+                <line x1="99" y1="49" x2="136" y2="38" stroke="rgba(248,250,252,0.45)" stroke-width="1.5"/>
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="mono tag tag--gold">NLP &amp; GENAI</span>
+                <span class="mono project-year">2025</span>
+              </div>
+              <h3 class="project-card__title">ScholarSync Academic RAG Assistant</h3>
+              <p class="project-card__desc">
+                Semantic retrieval-augmented Q&amp;A assistant indexing lecture notes and research PDFs using dense
+                vector embeddings, chunk re-ranking, and citation-grounded answers.
+              </p>
+              <div class="tag-row">
+                <span class="tech-tag mono">FAISS</span>
+                <span class="tech-tag mono">Transformers</span>
+                <span class="tech-tag mono">FastAPI</span>
+                <span class="tech-tag mono">Python</span>
+              </div>
+              <div class="project-card__footer">
+                <button
+                  type="button"
+                  class="btn-link inspect-project"
+                  data-project-id="scholarsync"
+                >
+                  Inspect Architecture &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <!-- Project 4 -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="ds">
+            <div class="project-card__visual project-visual--cyan">
+              <div class="visual-grid-overlay"></div>
+              <span class="project-metric mono">120k+ Rows</span>
+              <svg class="project-svg" viewBox="0 0 180 70" fill="none" aria-hidden="true">
+                <rect x="24" y="34" width="16" height="24" rx="2" fill="rgba(56,189,248,0.4)" stroke="#38BDF8"/>
+                <rect x="52" y="22" width="16" height="36" rx="2" fill="rgba(129,140,248,0.4)" stroke="#818CF8"/>
+                <rect x="80" y="28" width="16" height="30" rx="2" fill="rgba(56,189,248,0.4)" stroke="#38BDF8"/>
+                <rect x="108" y="14" width="16" height="44" rx="2" fill="rgba(245,158,11,0.45)" stroke="#F59E0B"/>
+                <rect x="136" y="20" width="16" height="38" rx="2" fill="rgba(129,140,248,0.4)" stroke="#818CF8"/>
+              </svg>
+            </div>
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="mono tag tag--cyan">DATA ANALYTICS</span>
+                <span class="mono project-year">2025</span>
+              </div>
+              <h3 class="project-card__title">Urban Mobility &amp; Demand Pulse</h3>
+              <p class="project-card__desc">
+                End-to-end exploratory data analysis and time-series demand forecasting dashboard uncovering peak-hour
+                transit bottlenecks and seasonal commuter clusters.
+              </p>
+              <div class="tag-row">
+                <span class="tech-tag mono">Pandas</span>
+                <span class="tech-tag mono">SQL</span>
+                <span class="tech-tag mono">Prophet</span>
+                <span class="tech-tag mono">Power BI</span>
+              </div>
+              <div class="project-card__footer">
+                <button
+                  type="button"
+                  class="btn-link inspect-project"
+                  data-project-id="urban-pulse"
+                >
+                  Inspect Architecture &rarr;
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PUBLICATIONS SECTION ================= -->
+    <section id="publications" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono">03 // PUBLICATIONS &amp; RESEARCH</span>
+          <h2 class="section-title">Academic <span class="text-gradient">Papers &amp; Preprints</span></h2>
+          <p class="section-desc">
+            Research explorations in interpretable machine learning, data-centric AI, and domain-adapted neural architectures.
+          </p>
+        </div>
+
+        <div class="publications-list">
+          <article class="glass-card spotlight-card pub-card reveal">
+            <div class="pub-card__aside">
+              <span class="pub-year mono">2026</span>
+              <span class="pub-status mono tag tag--gold">CONFERENCE PAPER</span>
+            </div>
+            <div class="pub-card__content">
+              <h3 class="pub-card__title">
+                Interpretable Ensemble Learning for Early Multi-Factor Risk Screening on Imbalanced Tabular Datasets
+              </h3>
+              <p class="pub-card__authors mono">
+                <strong>Sanjana A N</strong>, Department of CS (AI &amp; DS), KPR College of Arts Science and Research
+              </p>
+              <p class="pub-card__abstract">
+                Investigates SMOTE-Tomek resampling paired with calibrated gradient-boosted trees and Shapley additive
+                explanations to preserve minority-class recall without sacrificing clinician interpretability.
+              </p>
+              <div class="pub-card__actions">
+                <div class="tag-row">
+                  <span class="tech-tag mono">Explainable AI</span>
+                  <span class="tech-tag mono">Imbalanced Learning</span>
+                  <span class="tech-tag mono">SHAP</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn--glass btn--sm copy-bibtex"
+                  data-bibtex="@inproceedings{sanjana2026interpretable, title={Interpretable Ensemble Learning for Early Multi-Factor Risk Screening on Imbalanced Tabular Datasets}, author={Sanjana A N}, booktitle={Undergraduate AI &amp; Data Science Research Symposium, KPRCAS}, year={2026}}"
+                >
+                  Copy BibTeX
+                </button>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card pub-card reveal">
+            <div class="pub-card__aside">
+              <span class="pub-year mono">2025</span>
+              <span class="pub-status mono tag tag--violet">TECHNICAL PREPRINT</span>
+            </div>
+            <div class="pub-card__content">
+              <h3 class="pub-card__title">
+                Lightweight Attention-Enhanced MobileNetV3 for Edge-Friendly Botanical Leaf Disease Classification
+              </h3>
+              <p class="pub-card__authors mono">
+                <strong>Sanjana A N</strong> &middot; Applied Computer Vision Working Group, Coimbatore
+              </p>
+              <p class="pub-card__abstract">
+                Benchmarks squeeze-and-excitation attention blocks with structured pruning to reduce inference footprint
+                by 38% while preserving robust accuracy under variable outdoor lighting conditions.
+              </p>
+              <div class="pub-card__actions">
+                <div class="tag-row">
+                  <span class="tech-tag mono">Computer Vision</span>
+                  <span class="tech-tag mono">Edge AI</span>
+                  <span class="tech-tag mono">Model Compression</span>
+                </div>
+                <button
+                  type="button"
+                  class="btn btn--glass btn--sm copy-bibtex"
+                  data-bibtex="@article{sanjana2025lightweight, title={Lightweight Attention-Enhanced MobileNetV3 for Edge-Friendly Botanical Leaf Disease Classification}, author={Sanjana A N}, journal={KPRCAS AI &amp; DS Technical Preprint Series}, year={2025}}"
+                >
+                  Copy BibTeX
+                </button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CERTIFICATES SECTION ================= -->
+    <section id="certificates" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono">04 // CREDENTIALS</span>
+          <h2 class="section-title">Verified <span class="text-gradient">Certificates &amp; Milestones</span></h2>
+          <p class="section-desc">
+            Continuous learning across machine learning engineering, cloud data pipelines, and statistical analytics.
+          </p>
+        </div>
+
+        <div class="certs-grid">
+          <article class="glass-card spotlight-card cert-card reveal">
+            <div class="cert-card__top">
+              <span class="cert-issuer mono">DEEPLEARNING.AI / COURSERA</span>
+              <span class="cert-badge mono">2026</span>
+            </div>
+            <h3>Machine Learning Specialization</h3>
+            <p>Supervised learning, neural networks, decision trees, and unsupervised clustering workflows.</p>
+            <div class="cert-card__bottom">
+              <span class="mono cert-id">ID: ML-SPEC-2026</span>
+              <button type="button" class="btn-link view-cert" data-cert-id="ml-spec">Details &rarr;</button>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card cert-card reveal">
+            <div class="cert-card__top">
+              <span class="cert-issuer mono">MICROSOFT / DATA ANALYTICS</span>
+              <span class="cert-badge mono">2025</span>
+            </div>
+            <h3>Data Visualization &amp; BI Analytics</h3>
+            <p>DAX modeling, relational schema design, KPI storytelling, and interactive executive dashboards.</p>
+            <div class="cert-card__bottom">
+              <span class="mono cert-id">ID: DA-BI-2025</span>
+              <button type="button" class="btn-link view-cert" data-cert-id="bi-analytics">Details &rarr;</button>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card cert-card reveal">
+            <div class="cert-card__top">
+              <span class="cert-issuer mono">KAGGLE / PYTHON &amp; PANDAS</span>
+              <span class="cert-badge mono">2025</span>
+            </div>
+            <h3>Feature Engineering &amp; Applied Pandas</h3>
+            <p>Vectorized data wrangling, target encoding, leakage-free cross-validation, and PCA pipelines.</p>
+            <div class="cert-card__bottom">
+              <span class="mono cert-id">ID: KG-FE-2025</span>
+              <button type="button" class="btn-link view-cert" data-cert-id="feature-eng">Details &rarr;</button>
+            </div>
+          </article>
+
+          <article class="glass-card spotlight-card cert-card reveal">
+            <div class="cert-card__top">
+              <span class="cert-issuer mono">NPTEL / IIT MADRAS</span>
+              <span class="cert-badge mono">2025</span>
+            </div>
+            <h3>Python for Data Science</h3>
+            <p>Foundational linear algebra in NumPy, statistical inference, and predictive regression models.</p>
+            <div class="cert-card__bottom">
+              <span class="mono cert-id">ID: NPTEL-PDS-25</span>
+              <button type="button" class="btn-link view-cert" data-cert-id="nptel-pds">Details &rarr;</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= RESUME SECTION ================= -->
+    <section id="resume" class="section">
+      <div class="container">
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="section-eyebrow mono">05 // CURRICULUM VITAE</span>
+            <h2 class="section-title">Education &amp; <span class="text-gradient">Academic Journey</span></h2>
+          </div>
+          <button type="button" class="btn btn--primary" id="print-resume-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>Download / Print Resume</span>
+          </button>
+        </div>
+
+        <div class="resume-grid">
+          <!-- Education & Academic Timeline -->
+          <div class="glass-card spotlight-card resume-panel reveal">
+            <h3 class="resume-panel__heading">
+              <span class="mono accent-cyan">01</span> Education &amp; Research Milestones
+            </h3>
+
+            <div class="timeline">
+              <div class="timeline-item">
+                <span class="timeline-dot timeline-dot--cyan" aria-hidden="true"></span>
+                <div class="timeline-meta mono">2024 &ndash; Present</div>
+                <h4>B.Sc. Computer Science with Artificial Intelligence &amp; Data Science</h4>
+                <p class="timeline-org">KPR College of Arts Science and Research, Coimbatore</p>
+                <p class="timeline-desc">
+                  Core coursework in Machine Learning, Deep Learning, Data Structures, Probability &amp; Statistics,
+                  Database Management Systems, and Big Data Analytics.
+                </p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-dot timeline-dot--violet" aria-hidden="true"></span>
+                <div class="timeline-meta mono">2025 &ndash; 2026</div>
+                <h4>Undergraduate AI &amp; Data Science Lab Projects</h4>
+                <p class="timeline-org">Department of CS (AI &amp; DS) &middot; KPRCAS</p>
+                <p class="timeline-desc">
+                  Built end-to-end predictive models, computer vision classifiers, and RAG prototypes with emphasis
+                  on clean evaluation protocols and explainable outputs.
+                </p>
+              </div>
+
+              <div class="timeline-item">
+                <span class="timeline-dot timeline-dot--gold" aria-hidden="true"></span>
+                <div class="timeline-meta mono">Co-Curricular</div>
+                <h4>Hackathons, Technical Symposia &amp; Peer Mentoring</h4>
+                <p class="timeline-org">Coimbatore Tech &amp; Academic Community</p>
+                <p class="timeline-desc">
+                  Active participant in collegiate AI ideathons, data visualization sprints, and study circles on
+                  practical Python and neural architectures.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Core Capabilities Snapshot -->
+          <div class="glass-card spotlight-card resume-panel reveal">
+            <h3 class="resume-panel__heading">
+              <span class="mono accent-gold">02</span> Technical Snapshot &amp; Strengths
+            </h3>
+
+            <div class="resume-blocks">
+              <div class="resume-block">
+                <h4 class="mono">Programming &amp; Querying</h4>
+                <p>Python, SQL, HTML5, CSS3, JavaScript (ES6+), C / C++ Fundamentals</p>
+              </div>
+              <div class="resume-block">
+                <h4 class="mono">AI &amp; Machine Learning</h4>
+                <p>Scikit-Learn, XGBoost, PyTorch, TensorFlow/Keras, OpenCV, Hugging Face Transformers, SHAP</p>
+              </div>
+              <div class="resume-block">
+                <h4 class="mono">Data Science &amp; Visualization</h4>
+                <p>Pandas, NumPy, SciPy, Matplotlib, Seaborn, Plotly, Power BI, Exploratory Data Analysis</p>
+              </div>
+              <div class="resume-block">
+                <h4 class="mono">Soft Skills &amp; Collaboration</h4>
+                <p>Technical Writing, Research Presentation, Analytical Problem Solving, Cross-Functional Teamwork</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contact" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <span class="section-eyebrow mono">06 // GET IN TOUCH</span>
+          <h2 class="section-title">Let&rsquo;s Build Something <span class="text-gradient">Remarkable</span></h2>
+          <p class="section-desc">
+            Open to AI &amp; Data Science internships, collaborative research, hackathons, and technical conversations.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card spotlight-card contact-info reveal">
+            <div class="card-badge mono">DIRECT CHANNELS</div>
+            <h3>Connect with Sanjana A N</h3>
+            <p>
+              Based in <strong>Coimbatore, Tamil Nadu</strong>. Studying at
+              <strong>KPR College of Arts Science and Research</strong>. Reach out for project collaborations or
+              internship opportunities.
+            </p>
+
+            <div class="contact-links">
+              <button type="button" class="contact-item" id="copy-email-btn" data-email="sanjana.an.ai@example.com">
+                <span class="contact-item__icon mono">@</span>
+                <span class="contact-item__text">
+                  <strong>Email</strong>
+                  <span class="mono">sanjana.an.ai@example.com (Click to copy)</span>
+                </span>
+              </button>
+
+              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <span class="contact-item__icon mono">GH</span>
+                <span class="contact-item__text">
+                  <strong>GitHub</strong>
+                  <span class="mono">github.com/sanjana-an</span>
+                </span>
+              </a>
+
+              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <span class="contact-item__icon mono">IN</span>
+                <span class="contact-item__text">
+                  <strong>LinkedIn</strong>
+                  <span class="mono">linkedin.com/in/sanjana-an</span>
+                </span>
+              </a>
+
+              <a href="https://www.kaggle.com/" target="_blank" rel="noopener noreferrer" class="contact-item">
+                <span class="contact-item__icon mono">KG</span>
+                <span class="contact-item__text">
+                  <strong>Kaggle</strong>
+                  <span class="mono">kaggle.com/sanjanaan</span>
+                </span>
+              </a>
+            </div>
+          </div>
+
+          <form class="glass-card spotlight-card contact-form reveal" id="contact-form" novalidate>
+            <div class="card-badge mono">SEND A MESSAGE</div>
+            <div class="form-row">
+              <div class="form-field">
+                <label for="sender-name" class="mono">Name</label>
+                <input type="text" id="sender-name" name="name" placeholder="Your name" required />
+              </div>
+              <div class="form-field">
+                <label for="sender-email" class="mono">Email</label>
+                <input type="email" id="sender-email" name="email" placeholder="you@domain.com" required />
+              </div>
+            </div>
+            <div class="form-field">
+              <label for="sender-subject" class="mono">Topic</label>
+              <input
+                type="text"
+                id="sender-subject"
+                name="subject"
+                placeholder="Internship / Research / Project Collaboration"
+                required
+              />
+            </div>
+            <div class="form-field">
+              <label for="sender-message" class="mono">Message</label>
+              <textarea
+                id="sender-message"
+                name="message"
+                rows="4"
+                placeholder="Tell me about your idea, dataset, or opportunity..."
+                required
+              ></textarea>
+            </div>
+            <button type="submit" class="btn btn--primary btn--full">
+              <span>Transmit Message</span>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M22 2L11 13M22 2L15 22L11 13M22 2L2 9L11 13" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="mono accent-cyan">&lt;SANJANA A N /&gt;</span>
+        <span class="footer-sub">B.Sc. CS (AI &amp; Data Science) &middot; KPRCAS, Coimbatore</span>
+      </div>
+      <p class="footer-note mono">Crafted with obsidian glass &amp; neural geometry &middot; &copy; <span id="footer-year">2026</span></p>
+    </div>
+  </footer>
+
+  <!-- ================= INTERACTIVE DETAIL MODAL ================= -->
+  <div class="modal-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card glass-card">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
+      <span class="mono tag tag--cyan" id="modal-tag">ARCHITECTURE</span>
+      <h3 class="modal-title" id="modal-title">Title</h3>
+      <p class="modal-subtitle mono" id="modal-subtitle"></p>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-tags tag-row" id="modal-tags"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
