@@ -255,24 +255,6 @@ button {
   gap: 6px;
 }
 
-.nav-active-indicator {
-  position: absolute;
-  bottom: -6px;
-  left: 0;
-  height: 2.5px;
-  width: 0;
-  border-radius: 999px;
-  background: linear-gradient(90deg, var(--cyan), var(--violet));
-  box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
-  pointer-events: none;
-  opacity: 0;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), width 0.28s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-}
-
-.nav-active-indicator.ready {
-  opacity: 1;
-}
-
 .nav-link {
   position: relative;
   padding: 8px 13px;
@@ -345,7 +327,7 @@ button {
   transform: rotate(180deg);
 }
 
-.nav-dropdown {
+.nav-item--dropdown .nav-dropdown {
   position: absolute;
   top: calc(100% + 12px);
   right: 0;
@@ -2253,7 +2235,7 @@ button {
     border: 1px solid var(--border-glass);
   }
 
-  .nav-dropdown,
+  .nav-item--dropdown .nav-dropdown,
   .nav-item--dropdown:hover .nav-dropdown,
   .nav-item--dropdown:focus-within .nav-dropdown {
     position: static;
@@ -2270,10 +2252,6 @@ button {
 
   .nav-item--dropdown.open .nav-dropdown {
     display: grid;
-  }
-
-  .nav-active-indicator {
-    display: none;
   }
 
   .projects-grid,

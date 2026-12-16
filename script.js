@@ -132,37 +132,10 @@ function initNavigation() {
   const navLinks = Array.from(document.querySelectorAll(".nav-link"));
   const sections = Array.from(document.querySelectorAll("main section[id]"));
 
-  let indicator = null;
-  if (menu) {
-    indicator = document.createElement("span");
-    indicator.className = "nav-active-indicator";
-    indicator.setAttribute("aria-hidden", "true");
-    menu.appendChild(indicator);
-  }
-
-  function moveIndicator(activeLink) {
-    if (!indicator || !menu || !activeLink || window.innerWidth <= 860) {
-      if (indicator) indicator.classList.remove("ready");
-      return;
-    }
-
-    const menuRect = menu.getBoundingClientRect();
-    const linkRect = activeLink.getBoundingClientRect();
-    const offsetLeft = linkRect.left - menuRect.left;
-
-    indicator.style.width = `${linkRect.width}px`;
-    indicator.style.transform = `translateX(${offsetLeft}px)`;
-    indicator.classList.add("ready");
-  }
-
   function setActiveSection(id) {
-    let activeLink = null;
     navLinks.forEach((link) => {
-      const isMatch = link.dataset.section === id;
-      link.classList.toggle("active", isMatch);
-      if (isMatch) activeLink = link;
+      link.classList.toggle("active", link.dataset.section === id);
     });
-    moveIndicator(activeLink);
   }
 
   function updateScrollUI() {
@@ -181,10 +154,6 @@ function initNavigation() {
   }
 
   window.addEventListener("scroll", updateScrollUI, { passive: true });
-  window.addEventListener("resize", () => {
-    const current = navLinks.find((l) => l.classList.contains("active"));
-    if (current) moveIndicator(current);
-  });
 
   if (toggle && menu) {
     toggle.addEventListener("click", () => {
