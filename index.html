@@ -59,7 +59,71 @@
         <li><a href="#about" class="nav-link" data-section="about">About</a></li>
         <li><a href="#projects" class="nav-link" data-section="projects">Projects</a></li>
         <li><a href="#publications" class="nav-link" data-section="publications">Publications</a></li>
-        <li><a href="#certificates" class="nav-link" data-section="certificates">Certificates</a></li>
+        <li class="nav-item--dropdown" id="certs-nav-item">
+          <div class="nav-dropdown-head">
+            <a href="#certificates" class="nav-link" data-section="certificates">Certificates</a>
+            <button
+              type="button"
+              class="nav-dropdown-caret"
+              id="certs-dropdown-toggle"
+              aria-expanded="false"
+              aria-controls="certs-dropdown"
+              aria-label="Quick-access certificates menu"
+            >
+              &#9662;
+            </button>
+          </div>
+          <ul class="nav-dropdown glass-card" id="certs-dropdown" role="menu" aria-label="Certificates quick access">
+            <li role="none">
+              <button type="button" class="nav-dropdown__item open-cert-lightbox" data-cert-id="nptel-c" role="menuitem">
+                <span>Introduction to Programming in C</span>
+                <span class="mono nav-dropdown__tag">NPTEL</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" class="nav-dropdown__item open-cert-lightbox" data-cert-id="simplilearn-ai" role="menuitem">
+                <span>Introduction to Artificial Intelligence</span>
+                <span class="mono nav-dropdown__tag">AI</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" class="nav-dropdown__item open-cert-lightbox" data-cert-id="simplilearn-py" role="menuitem">
+                <span>Python for Data Analysis</span>
+                <span class="mono nav-dropdown__tag">DATA</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" class="nav-dropdown__item open-cert-lightbox" data-cert-id="infosys-c" role="menuitem">
+                <span>C Programming Course</span>
+                <span class="mono nav-dropdown__tag">INFOSYS</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" class="nav-dropdown__item open-cert-lightbox" data-cert-id="ijamred-pub" role="menuitem">
+                <span>IJAMRED Certificate of Publication</span>
+                <span class="mono nav-dropdown__tag">JOURNAL</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" class="nav-dropdown__item open-cert-lightbox" data-cert-id="puzzle-mania" role="menuitem">
+                <span>Certificate of Merit &ndash; Puzzle Mania 2026</span>
+                <span class="mono nav-dropdown__tag">98%</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" class="nav-dropdown__item open-cert-lightbox" data-cert-id="apex-26" role="menuitem">
+                <span>APEX 26 &ndash; Intra-Collegiate Mini Project</span>
+                <span class="mono nav-dropdown__tag">KPRCAS</span>
+              </button>
+            </li>
+            <li role="none">
+              <button type="button" class="nav-dropdown__item open-cert-lightbox" data-cert-id="framefest-26" role="menuitem">
+                <span>FRAMEFEST 26 &ndash; World Photography Day Exhibition</span>
+                <span class="mono nav-dropdown__tag">PIX</span>
+              </button>
+            </li>
+          </ul>
+        </li>
         <li><a href="#resume" class="nav-link" data-section="resume">Resume</a></li>
         <li><a href="#contact" class="nav-link nav-link--cta" data-section="contact">Contact</a></li>
       </ul>
@@ -737,64 +801,165 @@
     <!-- ================= CERTIFICATES SECTION ================= -->
     <section id="certificates" class="section">
       <div class="container">
-        <div class="section-header reveal">
-          <span class="section-eyebrow mono">04 // CREDENTIALS</span>
-          <h2 class="section-title">Verified <span class="text-gradient">Certificates &amp; Milestones</span></h2>
-          <p class="section-desc">
-            Continuous learning across machine learning engineering, cloud data pipelines, and statistical analytics.
-          </p>
+        <div class="section-header section-header--split reveal">
+          <div>
+            <span class="section-eyebrow mono">04 // CREDENTIALS DIRECTORY</span>
+            <h2 class="section-title">Verified <span class="text-gradient">Certificates &amp; Proofs</span></h2>
+            <p class="section-desc">
+              Click any certificate title below to inspect the official PDF proof directly inside the interactive lightbox.
+            </p>
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter certificates by category">
+            <button type="button" class="filter-pill active" data-cert-filter="all">All (8)</button>
+            <button type="button" class="filter-pill" data-cert-filter="technical">Technical &amp; AI</button>
+            <button type="button" class="filter-pill" data-cert-filter="research">Research &amp; Merit</button>
+            <button type="button" class="filter-pill" data-cert-filter="campus">Campus &amp; Creative</button>
+          </div>
         </div>
 
-        <div class="certs-grid">
-          <article class="glass-card spotlight-card cert-card reveal">
+        <div class="certs-grid" id="certs-grid">
+          <!-- 1. NPTEL Elite C -->
+          <article class="glass-card spotlight-card cert-card reveal" data-cert-category="technical">
             <div class="cert-card__top">
-              <span class="cert-issuer mono">DEEPLEARNING.AI / COURSERA</span>
-              <span class="cert-badge mono">2026</span>
+              <span class="cert-issuer mono">NPTEL ELITE &ndash; IIT KANPUR</span>
+              <span class="cert-badge mono">60% ELITE</span>
             </div>
-            <h3>Machine Learning Specialization</h3>
-            <p>Supervised learning, neural networks, decision trees, and unsupervised clustering workflows.</p>
+            <h3>
+              <button type="button" class="cert-title-btn open-cert-lightbox" data-cert-id="nptel-c">
+                Introduction to Programming in C
+              </button>
+            </h3>
+            <p>Elite-certified national coursework from IIT Kanpur covering structured C programming, pointers, and memory management.</p>
             <div class="cert-card__bottom">
-              <span class="mono cert-id">ID: ML-SPEC-2026</span>
-              <button type="button" class="btn-link view-cert" data-cert-id="ml-spec">Details &rarr;</button>
+              <span class="mono cert-id">ID: NOC26CS113S353801612</span>
+              <button type="button" class="btn-link open-cert-lightbox" data-cert-id="nptel-c">Open Proof &rarr;</button>
             </div>
           </article>
 
-          <article class="glass-card spotlight-card cert-card reveal">
+          <!-- 2. Simplilearn AI -->
+          <article class="glass-card spotlight-card cert-card reveal" data-cert-category="technical">
             <div class="cert-card__top">
-              <span class="cert-issuer mono">MICROSOFT / DATA ANALYTICS</span>
-              <span class="cert-badge mono">2025</span>
+              <span class="cert-issuer mono">SIMPLILEARN SKILLUP</span>
+              <span class="cert-badge mono">AI</span>
             </div>
-            <h3>Data Visualization &amp; BI Analytics</h3>
-            <p>DAX modeling, relational schema design, KPI storytelling, and interactive executive dashboards.</p>
+            <h3>
+              <button type="button" class="cert-title-btn open-cert-lightbox" data-cert-id="simplilearn-ai">
+                Introduction to Artificial Intelligence
+              </button>
+            </h3>
+            <p>Foundational AI paradigms, search strategies, machine learning workflows, and real-world intelligent system use cases.</p>
             <div class="cert-card__bottom">
-              <span class="mono cert-id">ID: DA-BI-2025</span>
-              <button type="button" class="btn-link view-cert" data-cert-id="bi-analytics">Details &rarr;</button>
+              <span class="mono cert-id">ID: 10543862</span>
+              <button type="button" class="btn-link open-cert-lightbox" data-cert-id="simplilearn-ai">Open Proof &rarr;</button>
             </div>
           </article>
 
-          <article class="glass-card spotlight-card cert-card reveal">
+          <!-- 3. Simplilearn Python for Data Analysis -->
+          <article class="glass-card spotlight-card cert-card reveal" data-cert-category="technical">
             <div class="cert-card__top">
-              <span class="cert-issuer mono">KAGGLE / PYTHON &amp; PANDAS</span>
-              <span class="cert-badge mono">2025</span>
+              <span class="cert-issuer mono">SIMPLILEARN SKILLUP</span>
+              <span class="cert-badge mono">DATA ANALYSIS</span>
             </div>
-            <h3>Feature Engineering &amp; Applied Pandas</h3>
-            <p>Vectorized data wrangling, target encoding, leakage-free cross-validation, and PCA pipelines.</p>
+            <h3>
+              <button type="button" class="cert-title-btn open-cert-lightbox" data-cert-id="simplilearn-py">
+                Python for Data Analysis
+              </button>
+            </h3>
+            <p>Applied data wrangling, exploratory visualization, array computation, and statistical dataset profiling in Python.</p>
             <div class="cert-card__bottom">
-              <span class="mono cert-id">ID: KG-FE-2025</span>
-              <button type="button" class="btn-link view-cert" data-cert-id="feature-eng">Details &rarr;</button>
+              <span class="mono cert-id">ID: 10543400</span>
+              <button type="button" class="btn-link open-cert-lightbox" data-cert-id="simplilearn-py">Open Proof &rarr;</button>
             </div>
           </article>
 
-          <article class="glass-card spotlight-card cert-card reveal">
+          <!-- 4. Infosys Springboard C Programming -->
+          <article class="glass-card spotlight-card cert-card reveal" data-cert-category="technical">
             <div class="cert-card__top">
-              <span class="cert-issuer mono">NPTEL / IIT MADRAS</span>
-              <span class="cert-badge mono">2025</span>
+              <span class="cert-issuer mono">INFOSYS SPRINGBOARD</span>
+              <span class="cert-badge mono">SYSTEMS</span>
             </div>
-            <h3>Python for Data Science</h3>
-            <p>Foundational linear algebra in NumPy, statistical inference, and predictive regression models.</p>
+            <h3>
+              <button type="button" class="cert-title-btn open-cert-lightbox" data-cert-id="infosys-c">
+                C Programming Course
+              </button>
+            </h3>
+            <p>Core procedural programming, control structures, arrays, functions, and modular problem-solving foundations.</p>
             <div class="cert-card__bottom">
-              <span class="mono cert-id">ID: NPTEL-PDS-25</span>
-              <button type="button" class="btn-link view-cert" data-cert-id="nptel-pds">Details &rarr;</button>
+              <span class="mono cert-id">PROOF: Infosys.pdf</span>
+              <button type="button" class="btn-link open-cert-lightbox" data-cert-id="infosys-c">Open Proof &rarr;</button>
+            </div>
+          </article>
+
+          <!-- 5. IJAMRED Certificate of Publication -->
+          <article class="glass-card spotlight-card cert-card reveal" data-cert-category="research">
+            <div class="cert-card__top">
+              <span class="cert-issuer mono">IJAMRED JOURNAL</span>
+              <span class="cert-badge mono">VOL. 2, ISSUE 4</span>
+            </div>
+            <h3>
+              <button type="button" class="cert-title-btn open-cert-lightbox" data-cert-id="ijamred-pub">
+                IJAMRED Certificate of Publication
+              </button>
+            </h3>
+            <p>Peer-reviewed publication certificate for Real-Time Fire and Smoke Detection Using YOLOv8 (ISSN: 3107-6513).</p>
+            <div class="cert-card__bottom">
+              <span class="mono cert-id">ID: IJAMRED-V2I4P69-4</span>
+              <button type="button" class="btn-link open-cert-lightbox" data-cert-id="ijamred-pub">Open Proof &rarr;</button>
+            </div>
+          </article>
+
+          <!-- 6. Puzzle Mania 2026 -->
+          <article class="glass-card spotlight-card cert-card reveal" data-cert-category="research">
+            <div class="cert-card__top">
+              <span class="cert-issuer mono">MSME GOVT. OF INDIA</span>
+              <span class="cert-badge mono">98% DISTINCTION</span>
+            </div>
+            <h3>
+              <button type="button" class="cert-title-btn open-cert-lightbox" data-cert-id="puzzle-mania">
+                Certificate of Merit &ndash; Puzzle Mania 2026
+              </button>
+            </h3>
+            <p>Awarded 98% Distinction with Honor in national analytical and logical reasoning assessment under MSME recognition.</p>
+            <div class="cert-card__bottom">
+              <span class="mono cert-id">98% National Merit</span>
+              <button type="button" class="btn-link open-cert-lightbox" data-cert-id="puzzle-mania">Open Proof &rarr;</button>
+            </div>
+          </article>
+
+          <!-- 7. APEX 26 Intra-Collegiate Mini Project -->
+          <article class="glass-card spotlight-card cert-card reveal" data-cert-category="campus">
+            <div class="cert-card__top">
+              <span class="cert-issuer mono">KPRCAS &middot; COIMBATORE</span>
+              <span class="cert-badge mono">MINI PROJECT</span>
+            </div>
+            <h3>
+              <button type="button" class="cert-title-btn open-cert-lightbox" data-cert-id="apex-26">
+                APEX 26 &ndash; Intra-Collegiate Mini Project
+              </button>
+            </h3>
+            <p>Official intra-collegiate technical showcase recognition at KPR College of Arts Science and Research (Page 39).</p>
+            <div class="cert-card__bottom">
+              <span class="mono cert-id">REF: MINI PROJECT 2 (p.39)</span>
+              <button type="button" class="btn-link open-cert-lightbox" data-cert-id="apex-26">Open Proof &rarr;</button>
+            </div>
+          </article>
+
+          <!-- 8. FRAMEFEST 26 -->
+          <article class="glass-card spotlight-card cert-card reveal" data-cert-category="campus">
+            <div class="cert-card__top">
+              <span class="cert-issuer mono">PIX CLUB &middot; KPRCAS</span>
+              <span class="cert-badge mono">EXHIBITION</span>
+            </div>
+            <h3>
+              <button type="button" class="cert-title-btn open-cert-lightbox" data-cert-id="framefest-26">
+                FRAMEFEST 26 &ndash; World Photography Day Exhibition
+              </button>
+            </h3>
+            <p>Visual storytelling and photography exhibition credential awarded by Pix Club, KPR College of Arts Science and Research.</p>
+            <div class="cert-card__bottom">
+              <span class="mono cert-id">PIX CLUB &middot; KPRCAS</span>
+              <button type="button" class="btn-link open-cert-lightbox" data-cert-id="framefest-26">Open Proof &rarr;</button>
             </div>
           </article>
         </div>
@@ -1006,15 +1171,38 @@
     </div>
   </footer>
 
-  <!-- ================= INTERACTIVE DETAIL MODAL ================= -->
-  <div class="modal-backdrop hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
-    <div class="modal-card glass-card">
-      <button type="button" class="modal-close" id="modal-close" aria-label="Close modal">&times;</button>
-      <span class="mono tag tag--cyan" id="modal-tag">ARCHITECTURE</span>
-      <h3 class="modal-title" id="modal-title">Title</h3>
-      <p class="modal-subtitle mono" id="modal-subtitle"></p>
-      <div class="modal-body" id="modal-body"></div>
-      <div class="modal-tags tag-row" id="modal-tags"></div>
+  <!-- ================= CERTIFICATE PDF LIGHTBOX MODAL ================= -->
+  <div class="modal-backdrop hidden" id="cert-lightbox" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
+    <div class="modal-card lightbox-card glass-card">
+      <div class="lightbox-header">
+        <div>
+          <span class="mono tag tag--cyan" id="cert-modal-issuer">CREDENTIAL PROOF</span>
+          <h3 class="modal-title" id="cert-modal-title">Certificate Title</h3>
+          <p class="modal-subtitle mono" id="cert-modal-meta"></p>
+        </div>
+        <div class="lightbox-actions">
+          <a
+            id="cert-full-pdf-link"
+            href="./proofs/NOC26CS113S353801612.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary btn--sm"
+          >
+            Download / Open Full PDF &nearr;
+          </a>
+          <button type="button" class="modal-close lightbox-close" id="cert-modal-close" aria-label="Close certificate lightbox">&times;</button>
+        </div>
+      </div>
+
+      <div class="lightbox-frame-wrap">
+        <iframe
+          id="cert-pdf-frame"
+          class="lightbox-iframe"
+          title="Certificate PDF Proof Preview"
+          src="about:blank"
+        ></iframe>
+      </div>
+      <p class="lightbox-note mono" id="cert-modal-path"></p>
     </div>
   </div>
 

@@ -11,7 +11,9 @@ document.addEventListener("DOMContentLoaded", () => {
   initSkillFilter();
   initProjectFilter();
   initProjectDrawers();
-  initModals();
+  initCertFilter();
+  initCertDropdown();
+  initCertLightbox();
   initCopyActions();
   initResumePrint();
   initContactForm();
@@ -366,150 +368,173 @@ function initProjectDrawers() {
   });
 }
 
-/* ---------- 8. Project & Certificate Inspection Modals ---------- */
-function initModals() {
-  const modal = document.getElementById("detail-modal");
-  const closeBtn = document.getElementById("modal-close");
-  const modalTag = document.getElementById("modal-tag");
-  const modalTitle = document.getElementById("modal-title");
-  const modalSubtitle = document.getElementById("modal-subtitle");
-  const modalBody = document.getElementById("modal-body");
-  const modalTags = document.getElementById("modal-tags");
+/* ---------- 8. Certificates Filter, Navbar Dropdown & PDF Lightbox ---------- */
+function initCertFilter() {
+  const buttons = document.querySelectorAll("[data-cert-filter]");
+  const cards = document.querySelectorAll("#certs-grid .cert-card");
+  if (!buttons.length || !cards.length) return;
 
-  if (!modal) return;
+  buttons.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const filter = btn.dataset.certFilter;
+      buttons.forEach((b) => b.classList.toggle("active", b === btn));
 
-  const projectDetails = {
-    "risk-triage": {
-      tag: "MACHINE LEARNING ARCHITECTURE",
-      title: "Explainable Early Risk Triage Engine",
-      subtitle: "XGBoost + SMOTE-Tomek + SHAP Force Explanations",
-      paragraphs: [
-        "Problem: Clinical tabular datasets often suffer from severe class imbalance and black-box predictions that reduce practitioner trust.",
-        "Pipeline: Built stratified cross-validation with leakage-free preprocessing, SMOTE-Tomek resampling inside folds, and hyperparameter-tuned XGBoost.",
-        "Impact: Achieved 0.94 weighted F1-score while generating per-patient SHAP feature contributions in an interactive Streamlit interface.",
-      ],
-      tags: ["Python", "Scikit-Learn", "XGBoost", "SHAP", "Streamlit"],
-    },
-    agrivision: {
-      tag: "COMPUTER VISION PIPELINE",
-      title: "AgriVision Leaf Pathology Detector",
-      subtitle: "MobileNetV3 Transfer Learning + Grad-CAM",
-      paragraphs: [
-        "Problem: Field-captured crop leaf images feature uneven illumination, motion blur, and cluttered backgrounds.",
-        "Pipeline: Applied OpenCV contrast normalization, Albumentations augmentations, and fine-tuned MobileNetV3 with squeeze-and-excitation blocks.",
-        "Impact: Reached 91.2% mAP@50 with Grad-CAM visual saliency overlays highlighting infected regions for transparent diagnostics.",
-      ],
-      tags: ["PyTorch", "OpenCV", "MobileNetV3", "Grad-CAM", "Albumentations"],
-    },
-    scholarsync: {
-      tag: "NLP & RETRIEVAL-AUGMENTED GENERATION",
-      title: "ScholarSync Academic RAG Assistant",
-      subtitle: "Dense Vector Retrieval + Grounded Citations",
-      paragraphs: [
-        "Problem: Students reviewing dense academic papers and lecture decks spend significant time locating cross-referenced definitions and proofs.",
-        "Pipeline: Implemented recursive semantic chunking, sentence-transformer embeddings indexed in FAISS, and cosine similarity re-ranking via FastAPI.",
-        "Impact: Delivers sub-1.2s grounded responses with page-level source citations to eliminate unverified hallucinations.",
-      ],
-      tags: ["FAISS", "Hugging Face", "FastAPI", "Python", "Vector Search"],
-    },
-    "urban-pulse": {
-      tag: "DATA SCIENCE & FORECASTING",
-      title: "Urban Mobility & Demand Pulse",
-      subtitle: "SQL Aggregation + Prophet Time-Series + Power BI",
-      paragraphs: [
-        "Problem: City transit demand fluctuates sharply across weekday commute windows, weather shifts, and regional events.",
-        "Pipeline: Cleaned 120,000+ trip records using SQL window functions and Pandas, decomposed seasonality with Prophet, and visualized cohorts.",
-        "Impact: Surfaced top-decile congestion corridors and interactive scenario sliders for capacity planning.",
-      ],
-      tags: ["Pandas", "PostgreSQL", "Prophet", "Power BI", "EDA"],
-    },
-  };
+      cards.forEach((card) => {
+        const match = filter === "all" || card.dataset.certCategory === filter;
+        card.classList.toggle("hidden", !match);
+      });
+    });
+  });
+}
 
-  const certDetails = {
-    "ml-spec": {
-      tag: "VERIFIED CREDENTIAL",
-      title: "Machine Learning Specialization",
-      subtitle: "DeepLearning.AI / Coursera · Issued 2026",
-      paragraphs: [
-        "Completed comprehensive hands-on coursework covering linear & logistic regression, regularization, neural network backpropagation, decision tree ensembles, and anomaly detection.",
-        "Applied best practices in bias/variance diagnostics, learning curves, and error analysis.",
-      ],
-      tags: ["Supervised ML", "Neural Networks", "Decision Trees", "Clustering"],
+function initCertDropdown() {
+  const item = document.getElementById("certs-nav-item");
+  const toggle = document.getElementById("certs-dropdown-toggle");
+  const menu = document.getElementById("nav-menu");
+  const navToggle = document.getElementById("nav-toggle");
+  if (!item || !toggle) return;
+
+  function setOpen(open) {
+    item.classList.toggle("open", open);
+    toggle.setAttribute("aria-expanded", String(open));
+  }
+
+  toggle.addEventListener("click", (event) => {
+    event.stopPropagation();
+    setOpen(!item.classList.contains("open"));
+  });
+
+  item.querySelectorAll(".nav-dropdown__item").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      setOpen(false);
+      if (menu && menu.classList.contains("open")) {
+        menu.classList.remove("open");
+        if (navToggle) navToggle.setAttribute("aria-expanded", "false");
+      }
+    });
+  });
+
+  document.addEventListener("click", (event) => {
+    if (!item.contains(event.target)) {
+      setOpen(false);
+    }
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && item.classList.contains("open")) {
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+}
+
+function initCertLightbox() {
+  const modal = document.getElementById("cert-lightbox");
+  const closeBtn = document.getElementById("cert-modal-close");
+  const issuerEl = document.getElementById("cert-modal-issuer");
+  const titleEl = document.getElementById("cert-modal-title");
+  const metaEl = document.getElementById("cert-modal-meta");
+  const fullPdfLink = document.getElementById("cert-full-pdf-link");
+  const pdfFrame = document.getElementById("cert-pdf-frame");
+  const pathEl = document.getElementById("cert-modal-path");
+
+  if (!modal || !pdfFrame || !fullPdfLink) return;
+
+  const certificates = {
+    "nptel-c": {
+      issuer: "NPTEL ELITE – IIT KANPUR",
+      title: "Introduction to Programming in C",
+      meta: "NPTEL Elite Certification · Score: 60% · ID: NOC26CS113S353801612",
+      pdf: "./proofs/NOC26CS113S353801612.pdf",
     },
-    "bi-analytics": {
-      tag: "VERIFIED CREDENTIAL",
-      title: "Data Visualization & BI Analytics",
-      subtitle: "Microsoft / Data Analytics · Issued 2025",
-      paragraphs: [
-        "Built star-schema relational models, calculated DAX measures, and designed drill-through executive dashboards.",
-        "Focused on accessible color contrast, clear visual hierarchy, and actionable KPI storytelling.",
-      ],
-      tags: ["Power BI", "DAX", "Data Modeling", "KPI Storytelling"],
+    "simplilearn-ai": {
+      issuer: "SIMPLILEARN SKILLUP",
+      title: "Introduction to Artificial Intelligence",
+      meta: "Certificate ID: 10543862 · Simplilearn SkillUP",
+      pdf: "./proofs/3667_10543862.pdf",
     },
-    "feature-eng": {
-      tag: "VERIFIED CREDENTIAL",
-      title: "Feature Engineering & Applied Pandas",
-      subtitle: "Kaggle Learn · Issued 2025",
-      paragraphs: [
-        "Mastered mutual information scoring, target encoding, k-means feature clustering, and principal component analysis.",
-        "Implemented clean sklearn Pipeline transformers to prevent data leakage.",
-      ],
-      tags: ["Pandas", "Feature Engineering", "PCA", "Cross-Validation"],
+    "simplilearn-py": {
+      issuer: "SIMPLILEARN SKILLUP",
+      title: "Python for Data Analysis",
+      meta: "Certificate ID: 10543400 · Simplilearn SkillUP",
+      pdf: "./proofs/7747_10543400.pdf",
     },
-    "nptel-pds": {
-      tag: "VERIFIED CREDENTIAL",
-      title: "Python for Data Science",
-      subtitle: "NPTEL / IIT Madras · Issued 2025",
-      paragraphs: [
-        "Covered scientific Python fundamentals, matrix operations with NumPy, exploratory statistics, and predictive regression workflows.",
-      ],
-      tags: ["Python", "NumPy", "Statistics", "Regression"],
+    "infosys-c": {
+      issuer: "INFOSYS SPRINGBOARD",
+      title: "C Programming Course",
+      meta: "Infosys Springboard Verified Completion",
+      pdf: "./proofs/Infosys.pdf",
+    },
+    "ijamred-pub": {
+      issuer: "IJAMRED JOURNAL",
+      title: "IJAMRED Certificate of Publication",
+      meta: "Vol. 2, Issue 4 · July–August 2026 · ISSN: 3107-6513",
+      pdf: "./proofs/IJAMRED-V2I4P69-4.pdf",
+    },
+    "puzzle-mania": {
+      issuer: "MSME GOVT. OF INDIA",
+      title: "Certificate of Merit – Puzzle Mania 2026",
+      meta: "98% Distinction with Honor · MSME Government of India",
+      pdf: "./proofs/Arivu_Nest_Certificate_Puzzle_Mania_SANJANA_A_N.pdf",
+    },
+    "apex-26": {
+      issuer: "KPRCAS · COIMBATORE",
+      title: "APEX 26 – Intra-Collegiate Mini Project",
+      meta: "KPR College of Arts Science and Research · Page 39",
+      pdf: "./proofs/MINI PROJECT 2.pdf#page=39",
+    },
+    "framefest-26": {
+      issuer: "PIX CLUB · KPRCAS",
+      title: "FRAMEFEST 26 – World Photography Day Exhibition",
+      meta: "Pix Club · KPR College of Arts Science and Research",
+      pdf: "./proofs/SANJANA_A_N_Certificate.pdf",
     },
   };
 
   let lastTrigger = null;
 
-  function openModal(item, triggerEl) {
+  function openLightbox(certId, triggerEl) {
+    const cert = certificates[certId];
+    if (!cert) return;
+
     lastTrigger = triggerEl;
-    modalTag.textContent = item.tag;
-    modalTitle.textContent = item.title;
-    modalSubtitle.textContent = item.subtitle;
-    modalBody.innerHTML = item.paragraphs.map((p) => `<p>${p}</p>`).join("");
-    modalTags.innerHTML = item.tags.map((t) => `<span class="tech-tag mono">${t}</span>`).join("");
+    const encodedPdf = encodeURI(cert.pdf);
+
+    issuerEl.textContent = cert.issuer;
+    titleEl.textContent = cert.title;
+    metaEl.textContent = cert.meta;
+    fullPdfLink.setAttribute("href", encodedPdf);
+    pdfFrame.setAttribute("src", encodedPdf);
+    if (pathEl) pathEl.textContent = `Source: ${cert.pdf}`;
+
     modal.classList.remove("hidden");
     closeBtn.focus();
   }
 
-  function closeModal() {
+  function closeLightbox() {
     modal.classList.add("hidden");
-    if (lastTrigger) {
+    pdfFrame.setAttribute("src", "about:blank");
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
       lastTrigger.focus();
       lastTrigger = null;
     }
   }
 
-  document.querySelectorAll(".inspect-project").forEach((btn) => {
+  document.querySelectorAll(".open-cert-lightbox").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const item = projectDetails[btn.dataset.projectId];
-      if (item) openModal(item, btn);
+      openLightbox(btn.dataset.certId, btn);
     });
   });
 
-  document.querySelectorAll(".view-cert").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const item = certDetails[btn.dataset.certId];
-      if (item) openModal(item, btn);
-    });
-  });
-
-  closeBtn.addEventListener("click", closeModal);
+  closeBtn.addEventListener("click", closeLightbox);
   modal.addEventListener("click", (event) => {
-    if (event.target === modal) closeModal();
+    if (event.target === modal) closeLightbox();
   });
 
   document.addEventListener("keydown", (event) => {
     if (event.key === "Escape" && !modal.classList.contains("hidden")) {
-      closeModal();
+      event.preventDefault();
+      closeLightbox();
     }
   });
 }
@@ -660,8 +685,8 @@ function initCommandPalette() {
       badge: "04",
       badgeType: "nav",
       title: "Certificates",
-      desc: "NPTEL Elite, DeepLearning.AI ML Specialization & credentials",
-      keywords: "certificates credentials nptel elite coursera kaggle microsoft",
+      desc: "8 verified credentials (NPTEL Elite, Simplilearn, Infosys, IJAMRED, MSME, APEX 26, FRAMEFEST 26)",
+      keywords: "certificates credentials nptel elite iit kanpur simplilearn infosys puzzle mania apex 26 framefest 26",
       hint: "Jump",
       run: () => jumpToTarget("#certificates"),
     },
