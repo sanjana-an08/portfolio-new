@@ -601,58 +601,98 @@
       </div>
     </section>
 
-    <!-- ================= PUBLICATIONS SECTION ================= -->
+    <!-- ================= PUBLICATIONS SPOTLIGHT SECTION ================= -->
     <section id="publications" class="section">
       <div class="container">
         <div class="section-header reveal">
-          <span class="section-eyebrow mono">03 // PUBLICATIONS &amp; RESEARCH</span>
-          <h2 class="section-title">Academic <span class="text-gradient">Papers &amp; Preprints</span></h2>
+          <span class="section-eyebrow mono">03 // PUBLICATIONS SPOTLIGHT</span>
+          <h2 class="section-title">Peer-Reviewed <span class="text-gradient">Journal Research</span></h2>
           <p class="section-desc">
-            Research explorations in interpretable machine learning, data-centric AI, and domain-adapted neural architectures.
+            Published research in real-time deep learning surveillance, alongside institutional technical authorship.
           </p>
         </div>
 
         <div class="publications-list">
-          <article id="research-paper" class="glass-card spotlight-card pub-card reveal">
+          <article id="research-paper" class="glass-card spotlight-card pub-card pub-card--spotlight reveal">
             <div class="pub-card__aside">
               <span class="pub-year mono">2026</span>
-              <span class="pub-status mono tag tag--gold">IJAMRED VOL. 2</span>
+              <span class="pub-status mono tag tag--gold">PEER-REVIEWED JOURNAL</span>
+              <div class="pub-journal-meta mono">
+                <span>IJAMRED</span>
+                <span>Vol. 2, Issue 4</span>
+                <span>July&ndash;August 2026</span>
+                <span class="accent-cyan">ISSN: 3107-6513</span>
+              </div>
             </div>
+
             <div class="pub-card__content">
               <h3 class="pub-card__title">
-                NexaTech &amp; Interpretable Ensemble Learning for Real-Time Intelligent Risk &amp; Vision Systems
+                <a
+                  href="./papers/nexatech.pdf"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="pub-title-link"
+                >
+                  <span>Real-Time Fire and Smoke Detection Using YOLOv8 for Intelligent Indoor Surveillance</span>
+                  <span class="pub-title-link__badge mono">PDF &nearr;</span>
+                </a>
               </h3>
-              <p class="pub-card__authors mono">
-                <strong>Sanjana A N</strong>, Department of CS (AI &amp; DS), KPR College of Arts Science and Research
+
+              <p class="pub-card__authors">
+                <span class="mono authors-label">Authors:</span>
+                Neepa Christy N, <strong class="author-self">Sanjana A N</strong>, Rishwanth S V, S Shobika, Dr. Pradeepa K
               </p>
-              <p class="pub-card__abstract">
-                Published in <strong>IJAMRED Vol. 2</strong>. Explores hybrid deep feature extraction and calibrated
-                ensemble pipelines with Shapley additive explanations to preserve accuracy and human interpretability
-                across real-time diagnostic workloads.
+
+              <p class="pub-card__venue mono">
+                Published in <strong>IJAMRED</strong> &middot; Vol. 2, Issue 4 &middot; July&ndash;August 2026 &middot; ISSN: 3107-6513
               </p>
+
               <div class="pub-card__actions">
-                <div class="tag-row">
-                  <span class="tech-tag mono">IJAMRED Vol. 2</span>
-                  <span class="tech-tag mono">Computer Vision</span>
-                  <span class="tech-tag mono">Explainable AI</span>
-                </div>
                 <div class="pub-card__btns">
+                  <button
+                    type="button"
+                    class="drawer-toggle mono"
+                    aria-expanded="false"
+                    aria-controls="abstract-ijamred"
+                  >
+                    <span>Read Abstract</span>
+                    <span class="drawer-toggle__chevron" aria-hidden="true">&#9662;</span>
+                  </button>
                   <a
-                    href="./papers/nexatech.pdf"
+                    href="./proofs/IJAMRED-V2I4P69-4.pdf"
                     target="_blank"
                     rel="noopener noreferrer"
-                    class="btn btn--primary btn--sm"
+                    class="btn btn--glass btn--sm"
                   >
-                    Open Paper PDF
+                    View Publication Certificate &nearr;
                   </a>
                   <button
                     type="button"
                     class="btn btn--glass btn--sm copy-bibtex"
-                    data-bibtex="@article{sanjana2026ijamred, title={NexaTech and Interpretable Ensemble Learning for Real-Time Intelligent Systems}, author={Sanjana A N}, journal={IJAMRED}, volume={2}, year={2026}}"
+                    data-bibtex="@article{neepa2026realtime, title={Real-Time Fire and Smoke Detection Using YOLOv8 for Intelligent Indoor Surveillance}, author={Neepa Christy N and Sanjana A N and Rishwanth S V and S Shobika and Pradeepa K}, journal={IJAMRED}, volume={2}, number={4}, month={July-August}, year={2026}, issn={3107-6513}}"
                   >
                     Copy BibTeX
                   </button>
                 </div>
+
+                <div class="tag-row">
+                  <span class="tech-tag mono">YOLOv8m (640&times;640)</span>
+                  <span class="tech-tag mono">93.0% mAP@0.5</span>
+                  <span class="tech-tag mono">6.3 ms/image</span>
+                </div>
+              </div>
+
+              <div class="arch-drawer pub-abstract-drawer hidden" id="abstract-ijamred">
+                <span class="arch-spec__label mono">Published Abstract</span>
+                <p>
+                  Early detection of fire and smoke in indoor environments is critical for minimizing property damage
+                  and safeguarding human life. This paper presents an intelligent real-time indoor surveillance
+                  framework powered by the <strong>YOLOv8m</strong> object detection architecture operating at
+                  <strong>640&times;640</strong> input resolution. Trained and evaluated on the <strong>6,500-image
+                  Home Fire Dataset</strong>, the model achieves <strong>93.0% mAP@0.5</strong>,
+                  <strong>92.4% precision</strong>, and <strong>90.5% recall</strong> while maintaining an inference
+                  latency of <strong>6.3 ms/image</strong> for continuous CCTV and edge surveillance streams.
+                </p>
               </div>
             </div>
           </article>
@@ -666,8 +706,9 @@
               <h3 class="pub-card__title">
                 The AI Engineer&rsquo;s Handbook (10-Chapter Academic Reference Book)
               </h3>
-              <p class="pub-card__authors mono">
-                Authored by <strong>Sanjana A N</strong> &middot; Elite World Record Institutional Publishing Initiative
+              <p class="pub-card__authors">
+                <span class="mono authors-label">Author:</span>
+                <strong class="author-self">Sanjana A N</strong> &middot; Elite World Record Institutional Publishing Initiative
               </p>
               <p class="pub-card__abstract">
                 Comprehensive 10-chapter academic reference guiding learners through Python foundations, statistical
