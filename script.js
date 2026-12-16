@@ -4,10 +4,10 @@
 
 document.addEventListener("DOMContentLoaded", () => {
   initNeuralCanvas();
+  initHeroConstellation();
+  initPortraitFallback();
   initNavigation();
   initSpotlightCards();
-  initRoleTyper();
-  initTelemetryTabs();
   initSkillFilter();
   initProjectFilter();
   initModals();
@@ -184,76 +184,131 @@ function initSpotlightCards() {
   });
 }
 
-/* ---------- 4. Dynamic Role Focus Typer ---------- */
-function initRoleTyper() {
-  const el = document.getElementById("role-typed");
-  if (!el) return;
+/* ---------- 4. Portrait Card Neural-Node Constellation Canvas ---------- */
+function initHeroConstellation() {
+  const canvas = document.getElementById("hero-constellation");
+  const container = canvas ? canvas.closest(".hero__visual") : null;
+  if (!canvas || !container) return;
 
   const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const roles = [
-    "Machine Learning & Predictive Modeling",
-    "Computer Vision & Edge Diagnostics",
-    "Natural Language Processing & RAG",
-    "Exploratory Data Analysis & Storytelling",
+  const ctx = canvas.getContext("2d");
+  if (!ctx) return;
+
+  let width = 0;
+  let height = 0;
+  let nodes = [];
+  const pointer = { x: null, y: null };
+  const nodePalette = [
+    "rgba(56, 189, 248, 0.9)",
+    "rgba(129, 140, 248, 0.85)",
+    "rgba(245, 158, 11, 0.8)",
   ];
 
-  if (prefersReducedMotion) {
-    el.textContent = roles[0];
-    return;
+  function setup() {
+    const rect = canvas.getBoundingClientRect();
+    width = canvas.width = Math.max(320, Math.floor(rect.width));
+    height = canvas.height = Math.max(360, Math.floor(rect.height));
+
+    nodes = Array.from({ length: 34 }, (_, idx) => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      vx: (Math.random() - 0.5) * 0.55,
+      vy: (Math.random() - 0.5) * 0.55,
+      r: Math.random() * 2 + 1.5,
+      color: nodePalette[idx % nodePalette.length],
+    }));
   }
 
-  let roleIdx = 0;
-  let charIdx = roles[0].length;
-  let deleting = true;
+  function render() {
+    ctx.clearRect(0, 0, width, height);
 
-  function tick() {
-    const current = roles[roleIdx];
+    for (let i = 0; i < nodes.length; i++) {
+      const a = nodes[i];
 
-    if (deleting) {
-      charIdx--;
-      el.textContent = current.slice(0, charIdx);
-      if (charIdx === 0) {
-        deleting = false;
-        roleIdx = (roleIdx + 1) % roles.length;
-        setTimeout(tick, 320);
-        return;
+      if (!prefersReducedMotion) {
+        a.x += a.vx;
+        a.y += a.vy;
+
+        if (a.x <= 6 || a.x >= width - 6) a.vx *= -1;
+        if (a.y <= 6 || a.y >= height - 6) a.vy *= -1;
+
+        if (pointer.x !== null && pointer.y !== null) {
+          const dx = pointer.x - a.x;
+          const dy = pointer.y - a.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130 && dist > 1) {
+            a.x += (dx / dist) * 0.35;
+            a.y += (dy / dist) * 0.35;
+          }
+        }
       }
-      setTimeout(tick, 24);
-    } else {
-      charIdx++;
-      el.textContent = current.slice(0, charIdx);
-      if (charIdx === current.length) {
-        deleting = true;
-        setTimeout(tick, 2100);
-        return;
+
+      for (let j = i + 1; j < nodes.length; j++) {
+        const b = nodes[j];
+        const dist = Math.hypot(a.x - b.x, a.y - b.y);
+        if (dist < 120) {
+          const alpha = (1 - dist / 120) * 0.34;
+          ctx.beginPath();
+          ctx.moveTo(a.x, a.y);
+          ctx.lineTo(b.x, b.y);
+          ctx.strokeStyle =
+            (i + j) % 3 === 0
+              ? `rgba(129, 140, 248, ${alpha.toFixed(3)})`
+              : `rgba(56, 189, 248, ${alpha.toFixed(3)})`;
+          ctx.lineWidth = 1;
+          ctx.stroke();
+        }
       }
-      setTimeout(tick, 44);
+
+      ctx.beginPath();
+      ctx.arc(a.x, a.y, a.r, 0, Math.PI * 2);
+      ctx.fillStyle = a.color;
+      ctx.shadowColor = a.color;
+      ctx.shadowBlur = 8;
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    if (!prefersReducedMotion) {
+      requestAnimationFrame(render);
     }
   }
 
-  setTimeout(tick, 2200);
+  container.addEventListener("mousemove", (event) => {
+    const rect = canvas.getBoundingClientRect();
+    pointer.x = event.clientX - rect.left;
+    pointer.y = event.clientY - rect.top;
+  });
+
+  container.addEventListener("mouseleave", () => {
+    pointer.x = null;
+    pointer.y = null;
+  });
+
+  window.addEventListener("resize", () => {
+    setup();
+    if (prefersReducedMotion) render();
+  });
+
+  setup();
+  render();
 }
 
-/* ---------- 5. Hero Telemetry View Switcher ---------- */
-function initTelemetryTabs() {
-  const tabs = document.querySelectorAll(".telemetry-tab");
-  const visualPane = document.getElementById("telemetry-visual");
-  const jsonPane = document.getElementById("telemetry-json");
-  if (!tabs.length || !visualPane || !jsonPane) return;
+/* ---------- 5. Portrait Image Fallback ---------- */
+function initPortraitFallback() {
+  const img = document.getElementById("hero-portrait");
+  const fallback = document.getElementById("portrait-fallback");
+  if (!img || !fallback) return;
 
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const mode = tab.dataset.telemetryView;
-      tabs.forEach((t) => {
-        const active = t === tab;
-        t.classList.toggle("active", active);
-        t.setAttribute("aria-selected", String(active));
-      });
+  const showFallback = () => {
+    img.classList.add("hidden");
+    fallback.classList.remove("hidden");
+  };
 
-      visualPane.classList.toggle("hidden", mode !== "visual");
-      jsonPane.classList.toggle("hidden", mode !== "json");
-    });
-  });
+  img.addEventListener("error", showFallback);
+  if (img.complete && img.naturalWidth === 0) {
+    showFallback();
+  }
 }
 
 /* ---------- 6. Skills Filter ---------- */

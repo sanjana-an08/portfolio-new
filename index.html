@@ -71,28 +71,21 @@
     <section id="home" class="section hero">
       <div class="container hero__grid">
         <div class="hero__content reveal">
-          <div class="status-pill">
-            <span class="status-pill__dot" aria-hidden="true"></span>
-            <span class="mono">B.Sc. CS (AI &amp; DS) &middot; KPRCAS, Coimbatore</span>
+          <div class="hero-pill">
+            <span class="hero-pill__dot" aria-hidden="true"></span>
+            <span class="mono">PORTFOLIO // AI &amp; DATA SCIENCE ENGINEER</span>
           </div>
 
           <h1 class="hero__title">
-            Engineering <span class="text-gradient">Intelligent Systems</span> &amp;
-            <span class="text-gold-glow">Data Narratives</span>.
+            <span class="hero__title-gradient">SANJANA A N</span>
           </h1>
 
           <p class="hero__subtitle">
-            I&rsquo;m <strong>Sanjana A N</strong>, an undergraduate researcher and developer pursuing
-            <strong>B.Sc. Computer Science with Artificial Intelligence and Data Science</strong> at
-            <strong>KPR College of Arts Science and Research, Coimbatore</strong>. I turn complex
-            datasets into interpretable models, human-centric AI tools, and crisp visual insights.
+            B.Sc. Computer Science with Artificial Intelligence &amp; Data Science at
+            <strong>KPR College of Arts Science and Research, Coimbatore</strong> &mdash; engineering
+            intelligent systems across <strong>AI</strong>, real-time <strong>Computer Vision</strong>,
+            <strong>Published Research</strong>, and <strong>Technical Authorship</strong>.
           </p>
-
-          <div class="hero__role-line">
-            <span class="mono role-prefix">&gt;_ current_focus:</span>
-            <span class="mono role-typed" id="role-typed">Machine Learning &amp; Predictive Modeling</span>
-            <span class="cursor-blink" aria-hidden="true">|</span>
-          </div>
 
           <div class="hero__actions">
             <a href="#projects" class="btn btn--primary">
@@ -104,148 +97,68 @@
             <a href="#resume" class="btn btn--glass">
               <span>View Resume</span>
             </a>
-            <a href="#contact" class="btn btn--ghost">
-              <span>Get in Touch</span>
-            </a>
           </div>
 
-          <div class="hero__metrics">
-            <div class="metric-chip glass-card">
-              <span class="metric-chip__value mono">AI + DS</span>
-              <span class="metric-chip__label">Core Specialization</span>
+          <div class="hero__stats" role="list" aria-label="Highlights and achievements">
+            <div class="stat-pill glass-card" role="listitem">
+              <span class="stat-pill__dot stat-pill__dot--cyan" aria-hidden="true"></span>
+              <span class="stat-pill__text mono">Published Researcher</span>
             </div>
-            <div class="metric-chip glass-card">
-              <span class="metric-chip__value mono">Python &middot; ML</span>
-              <span class="metric-chip__label">Primary Stack</span>
+            <div class="stat-pill glass-card" role="listitem">
+              <span class="stat-pill__dot stat-pill__dot--violet" aria-hidden="true"></span>
+              <span class="stat-pill__text mono">Book Author</span>
             </div>
-            <div class="metric-chip glass-card">
-              <span class="metric-chip__value mono">Coimbatore</span>
-              <span class="metric-chip__label">Tamil Nadu, India</span>
+            <div class="stat-pill glass-card" role="listitem">
+              <span class="stat-pill__dot stat-pill__dot--gold" aria-hidden="true"></span>
+              <span class="stat-pill__text mono">NPTEL Elite</span>
+            </div>
+            <div class="stat-pill glass-card" role="listitem">
+              <span class="stat-pill__dot stat-pill__dot--cyan" aria-hidden="true"></span>
+              <span class="stat-pill__text mono">98% National Merit</span>
             </div>
           </div>
         </div>
 
-        <!-- Creative Interactive AI Telemetry Console -->
-        <aside class="hero__visual reveal" aria-label="Interactive AI Profile Telemetry">
-          <div class="telemetry-card glass-card spotlight-card">
-            <div class="telemetry-card__header">
-              <div class="window-dots" aria-hidden="true">
-                <span></span><span></span><span></span>
-              </div>
-              <span class="mono telemetry-card__filename">sanjana_model.summary()</span>
-              <div class="telemetry-tabs" role="tablist" aria-label="Telemetry view mode">
-                <button
-                  type="button"
-                  class="telemetry-tab active"
-                  data-telemetry-view="visual"
-                  role="tab"
-                  aria-selected="true"
-                >
-                  Visual
-                </button>
-                <button
-                  type="button"
-                  class="telemetry-tab"
-                  data-telemetry-view="json"
-                  role="tab"
-                  aria-selected="false"
-                >
-                  JSON
-                </button>
+        <!-- Portrait Showcase with Behind-Card Neural Constellation & Floating Badges -->
+        <aside class="hero__visual reveal" aria-label="Sanjana A N portrait and research highlights">
+          <canvas id="hero-constellation" class="hero-constellation" aria-hidden="true"></canvas>
+          <div class="portrait-halo" aria-hidden="true"></div>
+
+          <div class="portrait-stage">
+            <div class="floating-badge floating-badge--top glass-card">
+              <span class="floating-badge__pulse" aria-hidden="true"></span>
+              <div class="floating-badge__content">
+                <span class="floating-badge__label mono">Active Focus</span>
+                <strong class="floating-badge__value">Real-Time Computer Vision</strong>
               </div>
             </div>
 
-            <!-- Visual Telemetry View -->
-            <div class="telemetry-body" id="telemetry-visual">
-              <div class="profile-orbit">
-                <div class="orbit-ring orbit-ring--outer" aria-hidden="true"></div>
-                <div class="orbit-ring orbit-ring--inner" aria-hidden="true"></div>
-                <div class="avatar-core">
-                  <span class="avatar-core__initials">SAN</span>
-                  <span class="avatar-core__sub mono">v2026.AI</span>
+            <div class="portrait-card glass-card spotlight-card">
+              <div class="portrait-card__frame">
+                <img
+                  src="./photo/profile.jpg"
+                  alt="Portrait of Sanjana A N"
+                  class="portrait-card__img"
+                  id="hero-portrait"
+                />
+                <div class="portrait-card__fallback hidden" id="portrait-fallback" aria-hidden="true">
+                  <span class="portrait-fallback__initials">SAN</span>
+                  <span class="mono portrait-fallback__hint">Place image at ./photo/profile.jpg</span>
                 </div>
-                <span class="orbit-node orbit-node--cyan mono">NLP</span>
-                <span class="orbit-node orbit-node--violet mono">CV</span>
-                <span class="orbit-node orbit-node--gold mono">EDA</span>
+                <div class="portrait-card__vignette" aria-hidden="true"></div>
               </div>
-
-              <div class="telemetry-stats">
-                <div class="telemetry-stat">
-                  <div class="telemetry-stat__top">
-                    <span class="mono">Machine Learning</span>
-                    <span class="mono accent-cyan">92%</span>
-                  </div>
-                  <div class="progress-track">
-                    <div class="progress-fill progress-fill--cyan" style="--target-width: 92%"></div>
-                  </div>
-                </div>
-                <div class="telemetry-stat">
-                  <div class="telemetry-stat__top">
-                    <span class="mono">Data Analytics &amp; Visualization</span>
-                    <span class="mono accent-violet">89%</span>
-                  </div>
-                  <div class="progress-track">
-                    <div class="progress-fill progress-fill--violet" style="--target-width: 89%"></div>
-                  </div>
-                </div>
-                <div class="telemetry-stat">
-                  <div class="telemetry-stat__top">
-                    <span class="mono">Deep Learning &amp; Neural Nets</span>
-                    <span class="mono accent-gold">85%</span>
-                  </div>
-                  <div class="progress-track">
-                    <div class="progress-fill progress-fill--gold" style="--target-width: 85%"></div>
-                  </div>
-                </div>
-              </div>
-
-              <div class="sparkline-box">
-                <div class="sparkline-box__head">
-                  <span class="mono">Learning Momentum</span>
-                  <span class="mono badge-gold">Active Research</span>
-                </div>
-                <svg class="sparkline-svg" viewBox="0 0 320 68" fill="none" aria-hidden="true">
-                  <defs>
-                    <linearGradient id="sparkGrad" x1="0" y1="0" x2="320" y2="0" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="#38BDF8" />
-                      <stop offset="55%" stop-color="#818CF8" />
-                      <stop offset="100%" stop-color="#F59E0B" />
-                    </linearGradient>
-                    <linearGradient id="sparkArea" x1="0" y1="0" x2="0" y2="68" gradientUnits="userSpaceOnUse">
-                      <stop offset="0%" stop-color="rgba(56,189,248,0.28)" />
-                      <stop offset="100%" stop-color="rgba(56,189,248,0)" />
-                    </linearGradient>
-                  </defs>
-                  <path
-                    d="M4 54 C 36 52, 48 38, 76 42 C 104 46, 118 26, 148 28 C 178 30, 194 14, 226 18 C 254 22, 278 8, 316 6 L 316 66 L 4 66 Z"
-                    fill="url(#sparkArea)"
-                  />
-                  <path
-                    d="M4 54 C 36 52, 48 38, 76 42 C 104 46, 118 26, 148 28 C 178 30, 194 14, 226 18 C 254 22, 278 8, 316 6"
-                    stroke="url(#sparkGrad)"
-                    stroke-width="2.5"
-                    stroke-linecap="round"
-                  />
-                  <circle cx="316" cy="6" r="4" fill="#F59E0B" />
-                </svg>
+              <div class="portrait-card__footer">
+                <span class="mono portrait-card__id">SANJANA A N // AI &amp; DS</span>
+                <span class="mono portrait-card__loc">KPRCAS &middot; CBE</span>
               </div>
             </div>
 
-            <!-- JSON Code Telemetry View -->
-            <div class="telemetry-body telemetry-code hidden" id="telemetry-json">
-              <pre class="mono"><code>{
-  <span class="code-key">"scholar"</span>: <span class="code-str">"Sanjana A N"</span>,
-  <span class="code-key">"degree"</span>: <span class="code-str">"B.Sc. CS (AI &amp; Data Science)"</span>,
-  <span class="code-key">"institution"</span>: <span class="code-str">"KPR College of Arts Science &amp; Research"</span>,
-  <span class="code-key">"location"</span>: <span class="code-str">"Coimbatore, IN"</span>,
-  <span class="code-key">"domains"</span>: [
-    <span class="code-str">"Supervised &amp; Unsupervised ML"</span>,
-    <span class="code-str">"Computer Vision"</span>,
-    <span class="code-str">"Natural Language Processing"</span>,
-    <span class="code-str">"Statistical Data Storytelling"</span>
-  ],
-  <span class="code-key">"open_to"</span>: [<span class="code-str">"Internships"</span>, <span class="code-str">"Research"</span>, <span class="code-str">"AI Projects"</span>]
-}</code></pre>
+            <div class="floating-badge floating-badge--bottom glass-card">
+              <span class="floating-badge__icon mono" aria-hidden="true">&#9733;</span>
+              <div class="floating-badge__content">
+                <span class="floating-badge__label mono">Publication</span>
+                <strong class="floating-badge__value">IJAMRED Vol. 2</strong>
+              </div>
             </div>
           </div>
         </aside>
