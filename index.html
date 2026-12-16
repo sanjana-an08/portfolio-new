@@ -318,178 +318,282 @@
         <div class="section-header section-header--split reveal">
           <div>
             <span class="section-eyebrow mono">02 // SELECTED PROJECTS</span>
-            <h2 class="section-title">Applied <span class="text-gradient">AI &amp; Data Science</span> Builds</h2>
+            <h2 class="section-title">Applied <span class="text-gradient">AI &amp; Vision Engineering</span></h2>
+            <p class="section-desc">
+              Production-minded computer vision models, intra-collegiate prototypes, and interactive web systems.
+            </p>
           </div>
 
           <div class="filter-pills" role="group" aria-label="Filter projects by category">
             <button type="button" class="filter-pill active" data-project-filter="all">All</button>
-            <button type="button" class="filter-pill" data-project-filter="ml">Machine Learning</button>
             <button type="button" class="filter-pill" data-project-filter="cv">Computer Vision</button>
-            <button type="button" class="filter-pill" data-project-filter="nlp">NLP &amp; GenAI</button>
-            <button type="button" class="filter-pill" data-project-filter="ds">Data Analytics</button>
+            <button type="button" class="filter-pill" data-project-filter="ai">AI Systems</button>
+            <button type="button" class="filter-pill" data-project-filter="web">Web Systems</button>
           </div>
         </div>
 
         <div class="projects-grid" id="projects-grid">
-          <!-- Project 1 -->
-          <article class="glass-card spotlight-card project-card reveal" data-category="ml">
-            <div class="project-card__visual project-visual--cyan">
-              <div class="visual-grid-overlay"></div>
-              <span class="project-metric mono">F1-Score: 0.94</span>
-              <svg class="project-svg" viewBox="0 0 180 70" fill="none" aria-hidden="true">
-                <polyline points="8,56 38,44 68,48 98,26 128,30 168,12" stroke="#38BDF8" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <circle cx="98" cy="26" r="4" fill="#38BDF8"/>
-                <circle cx="168" cy="12" r="4.5" fill="#F59E0B"/>
-              </svg>
-            </div>
-            <div class="project-card__body">
-              <div class="project-card__meta">
-                <span class="mono tag tag--cyan">MACHINE LEARNING</span>
-                <span class="mono project-year">2026</span>
-              </div>
-              <h3 class="project-card__title">Explainable Early Risk Triage Engine</h3>
-              <p class="project-card__desc">
-                Gradient-boosted clinical risk prediction pipeline pairing XGBoost with SHAP feature attributions so
-                practitioners can audit every risk factor behind a prediction.
-              </p>
-              <div class="tag-row">
-                <span class="tech-tag mono">Python</span>
-                <span class="tech-tag mono">XGBoost</span>
-                <span class="tech-tag mono">SHAP</span>
-                <span class="tech-tag mono">Streamlit</span>
-              </div>
-              <div class="project-card__footer">
-                <button
-                  type="button"
-                  class="btn-link inspect-project"
-                  data-project-id="risk-triage"
-                >
-                  Inspect Architecture &rarr;
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 2 -->
-          <article class="glass-card spotlight-card project-card reveal" data-category="cv">
-            <div class="project-card__visual project-visual--violet">
-              <div class="visual-grid-overlay"></div>
-              <span class="project-metric mono">mAP@50: 91.2%</span>
-              <svg class="project-svg" viewBox="0 0 180 70" fill="none" aria-hidden="true">
-                <rect x="26" y="14" width="52" height="42" rx="4" stroke="#818CF8" stroke-width="2" stroke-dasharray="4 3"/>
-                <rect x="94" y="18" width="60" height="36" rx="4" stroke="#38BDF8" stroke-width="2"/>
-                <circle cx="52" cy="35" r="8" stroke="#F59E0B" stroke-width="2"/>
-              </svg>
-            </div>
-            <div class="project-card__body">
-              <div class="project-card__meta">
-                <span class="mono tag tag--violet">COMPUTER VISION</span>
-                <span class="mono project-year">2026</span>
-              </div>
-              <h3 class="project-card__title">AgriVision Leaf Pathology Detector</h3>
-              <p class="project-card__desc">
-                Lightweight CNN + transfer learning vision classifier built for real-time crop disease screening on
-                mobile-captured leaf imagery with Grad-CAM visual heatmaps.
-              </p>
-              <div class="tag-row">
-                <span class="tech-tag mono">PyTorch</span>
-                <span class="tech-tag mono">OpenCV</span>
-                <span class="tech-tag mono">MobileNetV3</span>
-                <span class="tech-tag mono">Grad-CAM</span>
-              </div>
-              <div class="project-card__footer">
-                <button
-                  type="button"
-                  class="btn-link inspect-project"
-                  data-project-id="agrivision"
-                >
-                  Inspect Architecture &rarr;
-                </button>
-              </div>
-            </div>
-          </article>
-
-          <!-- Project 3 -->
-          <article class="glass-card spotlight-card project-card reveal" data-category="nlp">
+          <!-- Card 1 (Primary Featured): Real-Time Fire and Smoke Detection Using YOLOv8 -->
+          <article class="glass-card spotlight-card project-card project-card--featured reveal" data-category="cv">
             <div class="project-card__visual project-visual--gold">
               <div class="visual-grid-overlay"></div>
-              <span class="project-metric mono">Latency: 1.1s</span>
-              <svg class="project-svg" viewBox="0 0 180 70" fill="none" aria-hidden="true">
-                <circle cx="34" cy="35" r="10" stroke="#F59E0B" stroke-width="2"/>
-                <circle cx="90" cy="20" r="9" stroke="#818CF8" stroke-width="2"/>
-                <circle cx="90" cy="50" r="9" stroke="#38BDF8" stroke-width="2"/>
-                <circle cx="146" cy="35" r="10" stroke="#F59E0B" stroke-width="2"/>
-                <line x1="44" y1="32" x2="81" y2="21" stroke="rgba(248,250,252,0.45)" stroke-width="1.5"/>
-                <line x1="44" y1="38" x2="81" y2="49" stroke="rgba(248,250,252,0.45)" stroke-width="1.5"/>
-                <line x1="99" y1="21" x2="136" y2="32" stroke="rgba(248,250,252,0.45)" stroke-width="1.5"/>
-                <line x1="99" y1="49" x2="136" y2="38" stroke="rgba(248,250,252,0.45)" stroke-width="1.5"/>
+              <span class="project-metric mono">93.0% mAP@0.5 &middot; 6.3 ms/img</span>
+              <svg class="project-svg project-svg--wide" viewBox="0 0 260 96" fill="none" aria-hidden="true">
+                <rect x="20" y="16" width="96" height="64" rx="8" stroke="#F59E0B" stroke-width="2" stroke-dasharray="5 3"/>
+                <rect x="138" y="24" width="102" height="52" rx="8" stroke="#38BDF8" stroke-width="2"/>
+                <circle cx="68" cy="48" r="14" stroke="#F59E0B" stroke-width="2"/>
+                <circle cx="68" cy="48" r="5" fill="#F59E0B"/>
+                <polyline points="150,62 174,44 198,50 226,32" stroke="#38BDF8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                <circle cx="226" cy="32" r="4" fill="#38BDF8"/>
               </svg>
             </div>
+
             <div class="project-card__body">
               <div class="project-card__meta">
-                <span class="mono tag tag--gold">NLP &amp; GENAI</span>
-                <span class="mono project-year">2025</span>
+                <span class="mono tag tag--gold">PRIMARY PROJECT &middot; COMPUTER VISION</span>
+                <span class="mono project-year">DEPLOYED ON RENDER</span>
               </div>
-              <h3 class="project-card__title">ScholarSync Academic RAG Assistant</h3>
+              <h3 class="project-card__title">Real-Time Fire and Smoke Detection Using YOLOv8</h3>
               <p class="project-card__desc">
-                Semantic retrieval-augmented Q&amp;A assistant indexing lecture notes and research PDFs using dense
-                vector embeddings, chunk re-ranking, and citation-grounded answers.
+                Low-latency hazard detection pipeline trained on the <strong>6,500-image Home Fire Dataset</strong>
+                using the <strong>YOLOv8m architecture (640&times;640 resolution)</strong> &mdash; achieving
+                <strong>93.0% mAP@0.5</strong>, <strong>92.4% Precision</strong>, <strong>90.5% Recall</strong>,
+                and <strong>6.3 ms/image</strong> real-time inference speed.
               </p>
-              <div class="tag-row">
-                <span class="tech-tag mono">FAISS</span>
-                <span class="tech-tag mono">Transformers</span>
-                <span class="tech-tag mono">FastAPI</span>
-                <span class="tech-tag mono">Python</span>
+
+              <div class="kpi-strip" aria-label="Model benchmark metrics">
+                <div class="kpi-chip">
+                  <span class="kpi-chip__val mono accent-gold">93.0%</span>
+                  <span class="kpi-chip__lbl">mAP@0.5</span>
+                </div>
+                <div class="kpi-chip">
+                  <span class="kpi-chip__val mono accent-cyan">92.4%</span>
+                  <span class="kpi-chip__lbl">Precision</span>
+                </div>
+                <div class="kpi-chip">
+                  <span class="kpi-chip__val mono accent-violet">90.5%</span>
+                  <span class="kpi-chip__lbl">Recall</span>
+                </div>
+                <div class="kpi-chip">
+                  <span class="kpi-chip__val mono accent-cyan">6.3 ms</span>
+                  <span class="kpi-chip__lbl">Per Image</span>
+                </div>
               </div>
-              <div class="project-card__footer">
+
+              <div class="tag-row">
+                <span class="tech-tag mono">YOLOv8m (640&times;640)</span>
+                <span class="tech-tag mono">PyTorch</span>
+                <span class="tech-tag mono">OpenCV</span>
+                <span class="tech-tag mono">6,500-Image Dataset</span>
+                <span class="tech-tag mono">Render</span>
+              </div>
+
+              <div class="project-card__actions">
+                <div class="project-card__links">
+                  <a
+                    href="https://render.com/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--primary btn--sm"
+                  >
+                    Live Demo (Render) &nearr;
+                  </a>
+                  <a
+                    href="https://github.com/sanjana-an"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--glass btn--sm"
+                  >
+                    GitHub Code &nearr;
+                  </a>
+                </div>
                 <button
                   type="button"
-                  class="btn-link inspect-project"
-                  data-project-id="scholarsync"
+                  class="drawer-toggle mono"
+                  aria-expanded="false"
+                  aria-controls="drawer-fire-yolov8"
                 >
-                  Inspect Architecture &rarr;
+                  <span>Architecture &amp; Metrics</span>
+                  <span class="drawer-toggle__chevron" aria-hidden="true">&#9662;</span>
                 </button>
+              </div>
+
+              <div class="arch-drawer hidden" id="drawer-fire-yolov8">
+                <div class="arch-drawer__grid">
+                  <div class="arch-spec">
+                    <span class="arch-spec__label mono">Model &amp; Input</span>
+                    <strong>YOLOv8m @ 640&times;640 px</strong>
+                    <p>CSPDarknet backbone with PAN-FPN multi-scale feature fusion and decoupled anchor-free head.</p>
+                  </div>
+                  <div class="arch-spec">
+                    <span class="arch-spec__label mono">Dataset &amp; Validation</span>
+                    <strong>6,500-Image Home Fire Dataset</strong>
+                    <p>Balanced fire, smoke, and hard-negative domestic scenes yielding 92.4% precision &amp; 90.5% recall.</p>
+                  </div>
+                  <div class="arch-spec">
+                    <span class="arch-spec__label mono">Inference &amp; Deployment</span>
+                    <strong>6.3 ms/image &middot; Render + GitHub</strong>
+                    <p>OpenCV frame streaming pipeline with bounding-box confidence overlay served via cloud endpoint.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </article>
 
-          <!-- Project 4 -->
-          <article class="glass-card spotlight-card project-card reveal" data-category="ds">
-            <div class="project-card__visual project-visual--cyan">
+          <!-- Card 2: APEX 26 Intra-Collegiate Mini Project at KPRCAS -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="ai">
+            <div class="project-card__visual project-visual--violet">
               <div class="visual-grid-overlay"></div>
-              <span class="project-metric mono">120k+ Rows</span>
+              <span class="project-metric mono">APEX 26 &middot; KPRCAS</span>
               <svg class="project-svg" viewBox="0 0 180 70" fill="none" aria-hidden="true">
-                <rect x="24" y="34" width="16" height="24" rx="2" fill="rgba(56,189,248,0.4)" stroke="#38BDF8"/>
-                <rect x="52" y="22" width="16" height="36" rx="2" fill="rgba(129,140,248,0.4)" stroke="#818CF8"/>
-                <rect x="80" y="28" width="16" height="30" rx="2" fill="rgba(56,189,248,0.4)" stroke="#38BDF8"/>
-                <rect x="108" y="14" width="16" height="44" rx="2" fill="rgba(245,158,11,0.45)" stroke="#F59E0B"/>
-                <rect x="136" y="20" width="16" height="38" rx="2" fill="rgba(129,140,248,0.4)" stroke="#818CF8"/>
+                <circle cx="38" cy="35" r="10" stroke="#818CF8" stroke-width="2"/>
+                <circle cx="90" cy="18" r="8" stroke="#38BDF8" stroke-width="2"/>
+                <circle cx="90" cy="52" r="8" stroke="#F59E0B" stroke-width="2"/>
+                <circle cx="142" cy="35" r="10" stroke="#38BDF8" stroke-width="2"/>
+                <line x1="48" y1="32" x2="82" y2="20" stroke="rgba(248,250,252,0.4)" stroke-width="1.5"/>
+                <line x1="48" y1="38" x2="82" y2="50" stroke="rgba(248,250,252,0.4)" stroke-width="1.5"/>
+                <line x1="98" y1="20" x2="132" y2="32" stroke="rgba(248,250,252,0.4)" stroke-width="1.5"/>
+                <line x1="98" y1="50" x2="132" y2="38" stroke="rgba(248,250,252,0.4)" stroke-width="1.5"/>
               </svg>
             </div>
+
             <div class="project-card__body">
               <div class="project-card__meta">
-                <span class="mono tag tag--cyan">DATA ANALYTICS</span>
-                <span class="mono project-year">2025</span>
+                <span class="mono tag tag--violet">AI SYSTEMS &middot; COLLEGIATE</span>
+                <span class="mono project-year">2026</span>
               </div>
-              <h3 class="project-card__title">Urban Mobility &amp; Demand Pulse</h3>
+              <h3 class="project-card__title">APEX 26 Intra-Collegiate Mini Project at KPRCAS</h3>
               <p class="project-card__desc">
-                End-to-end exploratory data analysis and time-series demand forecasting dashboard uncovering peak-hour
-                transit bottlenecks and seasonal commuter clusters.
+                Applied AI &amp; Data Analytics mini project developed for the <strong>APEX 26 Intra-Collegiate
+                Showcase</strong> at KPR College of Arts Science and Research, integrating predictive modeling,
+                structured preprocessing, and real-time decision scoring.
               </p>
+
               <div class="tag-row">
-                <span class="tech-tag mono">Pandas</span>
-                <span class="tech-tag mono">SQL</span>
-                <span class="tech-tag mono">Prophet</span>
-                <span class="tech-tag mono">Power BI</span>
+                <span class="tech-tag mono">Python</span>
+                <span class="tech-tag mono">Data Analysis</span>
+                <span class="tech-tag mono">PyTorch</span>
+                <span class="tech-tag mono">KPRCAS APEX 26</span>
               </div>
-              <div class="project-card__footer">
+
+              <div class="project-card__actions">
+                <div class="project-card__links">
+                  <a
+                    href="#publications"
+                    class="btn btn--primary btn--sm"
+                  >
+                    Live Overview
+                  </a>
+                  <a
+                    href="https://github.com/sanjana-an"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--glass btn--sm"
+                  >
+                    GitHub Code &nearr;
+                  </a>
+                </div>
                 <button
                   type="button"
-                  class="btn-link inspect-project"
-                  data-project-id="urban-pulse"
+                  class="drawer-toggle mono"
+                  aria-expanded="false"
+                  aria-controls="drawer-apex-26"
                 >
-                  Inspect Architecture &rarr;
+                  <span>Architecture &amp; Metrics</span>
+                  <span class="drawer-toggle__chevron" aria-hidden="true">&#9662;</span>
                 </button>
+              </div>
+
+              <div class="arch-drawer hidden" id="drawer-apex-26">
+                <div class="arch-drawer__grid">
+                  <div class="arch-spec">
+                    <span class="arch-spec__label mono">Pipeline Design</span>
+                    <strong>Modular Preprocessing + Inference</strong>
+                    <p>Feature normalization, outlier handling, and clean train/validation split reproducibility.</p>
+                  </div>
+                  <div class="arch-spec">
+                    <span class="arch-spec__label mono">Academic Context</span>
+                    <strong>APEX 26 &middot; KPRCAS Coimbatore</strong>
+                    <p>Presented live architectural walkthrough, evaluation benchmarks, and interactive demo output.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Personal AI Engineering Portfolio & Web Systems -->
+          <article class="glass-card spotlight-card project-card reveal" data-category="web">
+            <div class="project-card__visual project-visual--cyan">
+              <div class="visual-grid-overlay"></div>
+              <span class="project-metric mono">Ctrl+K &middot; 60 FPS Canvas</span>
+              <svg class="project-svg" viewBox="0 0 180 70" fill="none" aria-hidden="true">
+                <rect x="20" y="12" width="140" height="46" rx="7" stroke="#38BDF8" stroke-width="2"/>
+                <line x1="20" y1="25" x2="160" y2="25" stroke="rgba(56,189,248,0.4)" stroke-width="1.5"/>
+                <circle cx="31" cy="18.5" r="2.2" fill="#F59E0B"/>
+                <circle cx="39" cy="18.5" r="2.2" fill="#818CF8"/>
+                <circle cx="47" cy="18.5" r="2.2" fill="#38BDF8"/>
+                <rect x="32" y="34" width="52" height="14" rx="3" fill="rgba(56,189,248,0.22)" stroke="#38BDF8" stroke-width="1.2"/>
+                <rect x="92" y="34" width="56" height="14" rx="3" fill="rgba(129,140,248,0.2)" stroke="#818CF8" stroke-width="1.2"/>
+              </svg>
+            </div>
+
+            <div class="project-card__body">
+              <div class="project-card__meta">
+                <span class="mono tag tag--cyan">WEB SYSTEMS &amp; UI</span>
+                <span class="mono project-year">2026</span>
+              </div>
+              <h3 class="project-card__title">Personal AI Engineering Portfolio &amp; Web Systems</h3>
+              <p class="project-card__desc">
+                Zero-dependency obsidian glassmorphism web architecture built with modular semantic HTML5, modern
+                CSS Bento grids, dual interactive neural-constellation canvases, and a keyboard-first
+                <strong>Ctrl+K Command Palette</strong>.
+              </p>
+
+              <div class="tag-row">
+                <span class="tech-tag mono">HTML5 / CSS3</span>
+                <span class="tech-tag mono">Vanilla ES6+</span>
+                <span class="tech-tag mono">HTML5 Canvas</span>
+                <span class="tech-tag mono">Git/GitHub</span>
+              </div>
+
+              <div class="project-card__actions">
+                <div class="project-card__links">
+                  <a href="#home" class="btn btn--primary btn--sm">
+                    Live Demo
+                  </a>
+                  <a
+                    href="https://github.com/sanjana-an"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn btn--glass btn--sm"
+                  >
+                    GitHub Code &nearr;
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  class="drawer-toggle mono"
+                  aria-expanded="false"
+                  aria-controls="drawer-portfolio-web"
+                >
+                  <span>Architecture &amp; Metrics</span>
+                  <span class="drawer-toggle__chevron" aria-hidden="true">&#9662;</span>
+                </button>
+              </div>
+
+              <div class="arch-drawer hidden" id="drawer-portfolio-web">
+                <div class="arch-drawer__grid">
+                  <div class="arch-spec">
+                    <span class="arch-spec__label mono">Frontend Architecture</span>
+                    <strong>3 Modular Files &middot; Zero Bloat</strong>
+                    <p>Strict separation of index.html, styles.css, and script.js with IntersectionObserver scrollspy.</p>
+                  </div>
+                  <div class="arch-spec">
+                    <span class="arch-spec__label mono">UX &amp; Accessibility</span>
+                    <strong>Ctrl+K Palette + Reduced Motion</strong>
+                    <p>Full keyboard navigation, ARIA states, cursor-tracking spotlights, and print-ready resume CSS.</p>
+                  </div>
+                </div>
               </div>
             </div>
           </article>

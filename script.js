@@ -10,6 +10,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initSpotlightCards();
   initSkillFilter();
   initProjectFilter();
+  initProjectDrawers();
   initModals();
   initCopyActions();
   initResumePrint();
@@ -349,6 +350,22 @@ function initProjectFilter() {
   });
 }
 
+/* ---------- 7b. Toggleable Architecture & Metrics Drawers ---------- */
+function initProjectDrawers() {
+  const toggles = document.querySelectorAll(".drawer-toggle");
+  toggles.forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetId = btn.getAttribute("aria-controls");
+      const drawer = targetId ? document.getElementById(targetId) : null;
+      if (!drawer) return;
+
+      const isExpanded = btn.getAttribute("aria-expanded") === "true";
+      btn.setAttribute("aria-expanded", String(!isExpanded));
+      drawer.classList.toggle("hidden", isExpanded);
+    });
+  });
+}
+
 /* ---------- 8. Project & Certificate Inspection Modals ---------- */
 function initModals() {
   const modal = document.getElementById("detail-modal");
@@ -621,8 +638,8 @@ function initCommandPalette() {
       badge: "02",
       badgeType: "nav",
       title: "Projects",
-      desc: "AI, Computer Vision, NLP & Data Analytics builds",
-      keywords: "projects ml cv nlp data analytics agrivision scholarsync",
+      desc: "YOLOv8 Fire & Smoke Detection, APEX 26 Mini Project & Web Systems",
+      keywords: "projects yolov8 fire smoke detection apex 26 portfolio render github",
       hint: "Jump",
       run: () => jumpToTarget("#projects"),
     },
