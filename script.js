@@ -14,6 +14,7 @@ document.addEventListener("DOMContentLoaded", () => {
   initCertFilter();
   initCertDropdown();
   initCertLightbox();
+  initResumeModal();
   initCopyActions();
   initResumePrint();
   initContactForm();
@@ -539,6 +540,75 @@ function initCertLightbox() {
   });
 }
 
+/* ---------- 8b. Interactive Resume Drawer / Modal ---------- */
+function initResumeModal() {
+  const modal = document.getElementById("resume-modal");
+  const closeBtn = document.getElementById("resume-modal-close");
+  const tabs = document.querySelectorAll("[data-resume-tab]");
+  const summaryPane = document.getElementById("resume-pane-summary");
+  const pdfPane = document.getElementById("resume-pane-pdf");
+  const pdfFrame = document.getElementById("resume-pdf-frame");
+
+  if (!modal || !summaryPane || !pdfPane || !pdfFrame) return;
+
+  let lastTrigger = null;
+
+  function setTab(tabName) {
+    tabs.forEach((tab) => {
+      const active = tab.dataset.resumeTab === tabName;
+      tab.classList.toggle("active", active);
+      tab.setAttribute("aria-selected", String(active));
+    });
+
+    const isPdf = tabName === "pdf";
+    summaryPane.classList.toggle("hidden", isPdf);
+    pdfPane.classList.toggle("hidden", !isPdf);
+
+    if (isPdf && pdfFrame.getAttribute("src") !== "./resume/resume.pdf") {
+      pdfFrame.setAttribute("src", "./resume/resume.pdf");
+    }
+  }
+
+  function openResumeModal(triggerEl) {
+    lastTrigger = triggerEl;
+    setTab("summary");
+    modal.classList.remove("hidden");
+    if (closeBtn) closeBtn.focus();
+  }
+
+  function closeResumeModal() {
+    modal.classList.add("hidden");
+    pdfFrame.setAttribute("src", "about:blank");
+    if (lastTrigger && typeof lastTrigger.focus === "function") {
+      lastTrigger.focus();
+      lastTrigger = null;
+    }
+  }
+
+  document.querySelectorAll(".open-resume-modal").forEach((btn) => {
+    btn.addEventListener("click", () => openResumeModal(btn));
+  });
+
+  tabs.forEach((tab) => {
+    tab.addEventListener("click", () => setTab(tab.dataset.resumeTab));
+  });
+
+  if (closeBtn) {
+    closeBtn.addEventListener("click", closeResumeModal);
+  }
+
+  modal.addEventListener("click", (event) => {
+    if (event.target === modal) closeResumeModal();
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !modal.classList.contains("hidden")) {
+      event.preventDefault();
+      closeResumeModal();
+    }
+  });
+}
+
 /* ---------- 9. Clipboard Actions & Toast ---------- */
 let toastTimer = null;
 
@@ -762,10 +832,10 @@ function initCommandPalette() {
       badge: "@",
       badgeType: "util",
       title: "Copy Email Address",
-      desc: "Copy sanjana.an.ai@example.com to clipboard",
-      keywords: "copy email mail contact clipboard",
+      desc: "Copy sanjanaancbe@gmail.com to clipboard",
+      keywords: "copy email mail contact clipboard sanjanaancbe",
       hint: "Copy",
-      run: () => copyText("sanjana.an.ai@example.com", "Email address copied to clipboard."),
+      run: () => copyText("sanjanaancbe@gmail.com", "Email address copied to clipboard."),
     },
     {
       id: "print-resume",

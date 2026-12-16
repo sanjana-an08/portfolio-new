@@ -173,9 +173,15 @@
                 <path d="M5 12H19M19 12L13 6M19 12L13 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
               </svg>
             </a>
-            <a href="#resume" class="btn btn--glass">
+            <button
+              type="button"
+              class="btn btn--glass open-resume-modal"
+              id="hero-view-resume-btn"
+              aria-haspopup="dialog"
+              aria-controls="resume-modal"
+            >
               <span>View Resume</span>
-            </a>
+            </button>
           </div>
 
           <div class="hero__stats" role="list" aria-label="Highlights and achievements">
@@ -1039,20 +1045,20 @@
 
             <div class="resume-blocks">
               <div class="resume-block">
-                <h4 class="mono">Programming &amp; Querying</h4>
-                <p>Python, SQL, HTML5, CSS3, JavaScript (ES6+), C / C++ Fundamentals</p>
+                <h4 class="mono">Programming &amp; Web</h4>
+                <p>Python, C Programming, HTML/CSS, JavaScript (ES6+), Git/GitHub</p>
               </div>
               <div class="resume-block">
-                <h4 class="mono">AI &amp; Machine Learning</h4>
-                <p>Scikit-Learn, XGBoost, PyTorch, TensorFlow/Keras, OpenCV, Hugging Face Transformers, SHAP</p>
+                <h4 class="mono">AI &amp; Computer Vision</h4>
+                <p>YOLOv8 (YOLOv8m 640&times;640), OpenCV, PyTorch, Real-Time Surveillance Inference</p>
               </div>
               <div class="resume-block">
-                <h4 class="mono">Data Science &amp; Visualization</h4>
-                <p>Pandas, NumPy, SciPy, Matplotlib, Seaborn, Plotly, Power BI, Exploratory Data Analysis</p>
+                <h4 class="mono">Data Science &amp; Research</h4>
+                <p>Data Analysis, IJAMRED Vol. 2 Peer-Reviewed Publication, Technical Book Authorship (10 Chapters)</p>
               </div>
               <div class="resume-block">
-                <h4 class="mono">Soft Skills &amp; Collaboration</h4>
-                <p>Technical Writing, Research Presentation, Analytical Problem Solving, Cross-Functional Teamwork</p>
+                <h4 class="mono">Recognitions &amp; Merit</h4>
+                <p>NPTEL Elite (IIT Kanpur), 98% National Merit (Puzzle Mania 2026), Elite World Record Author</p>
               </div>
             </div>
           </div>
@@ -1082,11 +1088,11 @@
             </p>
 
             <div class="contact-links">
-              <button type="button" class="contact-item" id="copy-email-btn" data-email="sanjana.an.ai@example.com">
+              <button type="button" class="contact-item" id="copy-email-btn" data-email="sanjanaancbe@gmail.com">
                 <span class="contact-item__icon mono">@</span>
                 <span class="contact-item__text">
                   <strong>Email</strong>
-                  <span class="mono">sanjana.an.ai@example.com (Click to copy)</span>
+                  <span class="mono">sanjanaancbe@gmail.com (Click to copy)</span>
                 </span>
               </button>
 
@@ -1170,6 +1176,97 @@
       <p class="footer-note mono">Crafted with obsidian glass &amp; neural geometry &middot; &copy; <span id="footer-year">2026</span></p>
     </div>
   </footer>
+
+  <!-- ================= INTERACTIVE RESUME DRAWER / MODAL ================= -->
+  <div class="modal-backdrop hidden" id="resume-modal" role="dialog" aria-modal="true" aria-labelledby="resume-modal-title">
+    <div class="modal-card lightbox-card resume-modal-card glass-card">
+      <div class="lightbox-header">
+        <div>
+          <span class="mono tag tag--violet">CURRICULUM VITAE</span>
+          <h3 class="modal-title" id="resume-modal-title">Sanjana A N &mdash; Resume</h3>
+          <p class="modal-subtitle mono">
+            B.Sc. CS (AI &amp; Data Science) &middot; KPRCAS, Coimbatore &middot; sanjanaancbe@gmail.com
+          </p>
+        </div>
+        <div class="lightbox-actions">
+          <a
+            href="./resume/resume.pdf"
+            download="Sanjana_AN_Resume.pdf"
+            class="btn btn--glass btn--sm"
+          >
+            Download PDF
+          </a>
+          <a
+            href="./resume/resume.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn btn--primary btn--sm"
+          >
+            Open Full PDF &nearr;
+          </a>
+          <button type="button" class="modal-close lightbox-close" id="resume-modal-close" aria-label="Close resume modal">&times;</button>
+        </div>
+      </div>
+
+      <div class="resume-modal-tabs" role="tablist" aria-label="Resume view mode">
+        <button
+          type="button"
+          class="filter-pill active"
+          data-resume-tab="summary"
+          role="tab"
+          aria-selected="true"
+        >
+          Interactive Summary
+        </button>
+        <button
+          type="button"
+          class="filter-pill"
+          data-resume-tab="pdf"
+          role="tab"
+          aria-selected="false"
+        >
+          PDF Viewer (./resume/resume.pdf)
+        </button>
+      </div>
+
+      <div class="resume-modal-pane" id="resume-pane-summary">
+        <div class="resume-drawer-grid">
+          <div class="resume-drawer-block">
+            <h4 class="mono">Education</h4>
+            <p><strong>B.Sc. Computer Science with AI &amp; Data Science</strong></p>
+            <p>KPR College of Arts Science and Research, Coimbatore</p>
+          </div>
+          <div class="resume-drawer-block">
+            <h4 class="mono">Technical Skills</h4>
+            <p>Python, C Programming, YOLOv8, OpenCV, PyTorch, Data Analysis, HTML/CSS, Git/GitHub</p>
+          </div>
+          <div class="resume-drawer-block">
+            <h4 class="mono">Research &amp; Book Authorship</h4>
+            <p>
+              Peer-reviewed paper in <strong>IJAMRED Vol. 2, Issue 4 (ISSN: 3107-6513)</strong>; Author of the
+              10-chapter reference book <em>The AI Engineer&rsquo;s Handbook</em> (Elite World Record initiative).
+            </p>
+          </div>
+          <div class="resume-drawer-block">
+            <h4 class="mono">Featured Project &amp; Honors</h4>
+            <p>
+              Real-Time Fire &amp; Smoke Detection (YOLOv8m, 93.0% mAP@0.5, 6.3 ms/img); NPTEL Elite (IIT Kanpur);
+              98% Distinction with Honor (Puzzle Mania 2026, MSME Govt. of India).
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="lightbox-frame-wrap hidden" id="resume-pane-pdf">
+        <iframe
+          id="resume-pdf-frame"
+          class="lightbox-iframe"
+          title="Sanjana A N Resume PDF Preview"
+          src="about:blank"
+        ></iframe>
+      </div>
+    </div>
+  </div>
 
   <!-- ================= CERTIFICATE PDF LIGHTBOX MODAL ================= -->
   <div class="modal-backdrop hidden" id="cert-lightbox" role="dialog" aria-modal="true" aria-labelledby="cert-modal-title">
