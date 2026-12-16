@@ -2034,6 +2034,14 @@ button {
   display: block;
 }
 
+.lightbox-image {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  display: block;
+  background: rgba(7, 10, 18, 0.95);
+}
+
 .lightbox-note {
   font-size: 0.72rem;
   color: var(--text-muted);

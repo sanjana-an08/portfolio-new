@@ -122,6 +122,12 @@
                 <span class="mono nav-dropdown__tag">PIX</span>
               </button>
             </li>
+            <li role="none">
+              <button type="button" class="nav-dropdown__item open-cert-lightbox" data-cert-id="ideathon-clash" role="menuitem">
+                <span>Semmozhi CLASH &ndash; Ideathon (Kumaraguru)</span>
+                <span class="mono nav-dropdown__tag">IDEATHON</span>
+              </button>
+            </li>
           </ul>
         </li>
         <li><a href="#resume" class="nav-link" data-section="resume">Resume</a></li>
@@ -332,6 +338,7 @@
 
             <div class="skills-grid" id="skills-grid">
               <div class="skill-chip" data-skill-cat="ai core"><span class="dot dot--cyan"></span><span class="mono">Python</span></div>
+              <div class="skill-chip" data-skill-cat="core"><span class="dot dot--cyan"></span><span class="mono">SQL</span></div>
               <div class="skill-chip" data-skill-cat="core"><span class="dot dot--violet"></span><span class="mono">C Programming</span></div>
               <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--gold"></span><span class="mono">YOLOv8</span></div>
               <div class="skill-chip" data-skill-cat="ai"><span class="dot dot--cyan"></span><span class="mono">OpenCV</span></div>
@@ -346,37 +353,37 @@
           <article class="glass-card spotlight-card about-card about-card--resume reveal">
             <div class="about-card__top">
               <span class="card-badge mono">04 // CURRICULUM VITAE</span>
-              <span class="tag tag--violet mono">PDF</span>
+              <span class="tag tag--violet mono">DOCX</span>
             </div>
             <h3>Resume &amp; Credentials</h3>
             <p>
               Access the complete academic record, project benchmarks, research citations, and certifications directly.
             </p>
             <div class="resume-card-actions">
-              <a
-                href="./resume/resume.pdf"
-                target="_blank"
-                rel="noopener noreferrer"
-                class="btn btn--primary btn--full"
+              <button
+                type="button"
+                class="btn btn--primary btn--full open-resume-modal"
+                aria-haspopup="dialog"
+                aria-controls="resume-modal"
               >
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M1 12S5 4 12 4s11 8 11 8-4 8-11 8S1 12 1 12z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                   <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2"/>
                 </svg>
                 <span>Preview Resume</span>
-              </a>
+              </button>
               <a
-                href="./resume/resume.pdf"
-                download="Sanjana_AN_Resume.pdf"
+                href="./resume/SANJANA%20A%20N%20RESUME.docx"
+                download="SANJANA A N RESUME.docx"
                 class="btn btn--glass btn--full"
               >
                 <svg width="17" height="17" viewBox="0 0 24 24" fill="none" aria-hidden="true">
                   <path d="M12 3V15M12 15L7 10M12 15L17 10M4 19H20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                 </svg>
-                <span>Download PDF</span>
+                <span>Download DOCX</span>
               </a>
             </div>
-            <span class="mono resume-file-hint">Source: ./resume/resume.pdf</span>
+            <span class="mono resume-file-hint">Source: ./resume/SANJANA A N RESUME.docx</span>
           </article>
         </div>
       </div>
@@ -469,7 +476,7 @@
                     Live Demo (Render) &nearr;
                   </a>
                   <a
-                    href="https://github.com/sanjana-an"
+                    href="https://github.com/sanjana-an08"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn btn--glass btn--sm"
@@ -555,7 +562,7 @@
                     Live Overview
                   </a>
                   <a
-                    href="https://github.com/sanjana-an"
+                    href="https://github.com/sanjana-an08"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn btn--glass btn--sm"
@@ -632,7 +639,7 @@
                     Live Demo
                   </a>
                   <a
-                    href="https://github.com/sanjana-an"
+                    href="https://github.com/sanjana-an08"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="btn btn--glass btn--sm"
@@ -698,7 +705,7 @@
             <div class="pub-card__content">
               <h3 class="pub-card__title">
                 <a
-                  href="./papers/nexatech.pdf"
+                  href="./paper/nexatech.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="pub-title-link"
@@ -817,7 +824,7 @@
           </div>
 
           <div class="filter-pills" role="group" aria-label="Filter certificates by category">
-            <button type="button" class="filter-pill active" data-cert-filter="all">All (8)</button>
+            <button type="button" class="filter-pill active" data-cert-filter="all">All (9)</button>
             <button type="button" class="filter-pill" data-cert-filter="technical">Technical &amp; AI</button>
             <button type="button" class="filter-pill" data-cert-filter="research">Research &amp; Merit</button>
             <button type="button" class="filter-pill" data-cert-filter="campus">Campus &amp; Creative</button>
@@ -968,6 +975,24 @@
               <button type="button" class="btn-link open-cert-lightbox" data-cert-id="framefest-26">Open Proof &rarr;</button>
             </div>
           </article>
+
+          <!-- 9. Semmozhi CLASH Ideathon -->
+          <article class="glass-card spotlight-card cert-card reveal" data-cert-category="campus">
+            <div class="cert-card__top">
+              <span class="cert-issuer mono">KUMARAGURU INSTITUTIONS</span>
+              <span class="cert-badge mono">AUG 2026</span>
+            </div>
+            <h3>
+              <button type="button" class="cert-title-btn open-cert-lightbox" data-cert-id="ideathon-clash">
+                Semmozhi CLASH &ndash; Ideathon (Certificate of Participation)
+              </button>
+            </h3>
+            <p>Active participation in the &ldquo;&#x0B9A;&#x0BC6;&#x0BAE;&#x0BCD;&#x0BAE;&#x0BCA;&#x0BB4;&#x0BBF; CLASH &ndash; IDEATHON&rdquo; organized by Kumaraguru Kanitamil Peravai on 14 August 2026.</p>
+            <div class="cert-card__bottom">
+              <span class="mono cert-id">KUMARAGURU &middot; 14 AUG 2026</span>
+              <button type="button" class="btn-link open-cert-lightbox" data-cert-id="ideathon-clash">Open Proof &rarr;</button>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -981,14 +1006,22 @@
             <h2 class="section-title">Education &amp; <span class="text-gradient">Academic Journey</span></h2>
           </div>
           <div class="resume-cta-group">
-            <a href="./resume/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--primary">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                <path d="M14 2H6A2 2 0 0 0 4 4V20A2 2 0 0 0 6 22H18A2 2 0 0 0 20 20V8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-                <polyline points="14 2 14 8 20 8" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
-              </svg>
-              <span>Open Resume PDF</span>
+            <button
+              type="button"
+              class="btn btn--primary open-resume-modal"
+              aria-haspopup="dialog"
+              aria-controls="resume-modal"
+            >
+              <span>View Interactive Resume</span>
+            </button>
+            <a
+              href="./resume/SANJANA%20A%20N%20RESUME.docx"
+              download="SANJANA A N RESUME.docx"
+              class="btn btn--glass"
+            >
+              <span>Download Resume (.DOCX)</span>
             </a>
-            <button type="button" class="btn btn--glass" id="print-resume-btn">
+            <button type="button" class="btn btn--ghost" id="print-resume-btn">
               <span>Print / Save Page</span>
             </button>
           </div>
@@ -1026,12 +1059,12 @@
 
               <div class="timeline-item">
                 <span class="timeline-dot timeline-dot--gold" aria-hidden="true"></span>
-                <div class="timeline-meta mono">Co-Curricular</div>
-                <h4>Hackathons, Technical Symposia &amp; Peer Mentoring</h4>
-                <p class="timeline-org">Coimbatore Tech &amp; Academic Community</p>
+                <div class="timeline-meta mono">July &ndash; August 2026</div>
+                <h4>Paper Presentations, Ideathons &amp; Intra-Collegiate Showcase</h4>
+                <p class="timeline-org">PSGR Krishnammal College for Women &middot; Kumaraguru Institutions &middot; KPRCAS</p>
                 <p class="timeline-desc">
-                  Active participant in collegiate AI ideathons, data visualization sprints, and study circles on
-                  practical Python and neural architectures.
+                  Paper presentation at PSGR Krishnammal College for Women (July 2026), Semmozhi CLASH Ideathon at
+                  Kumaraguru Liberal Arts &amp; Science College (August 2026), and APEX 26 Mini Project at KPRCAS (August 2026).
                 </p>
               </div>
             </div>
@@ -1046,7 +1079,7 @@
             <div class="resume-blocks">
               <div class="resume-block">
                 <h4 class="mono">Programming &amp; Web</h4>
-                <p>Python, C Programming, HTML/CSS, JavaScript (ES6+), Git/GitHub</p>
+                <p>Python, SQL, C Programming, HTML/CSS, Git/GitHub</p>
               </div>
               <div class="resume-block">
                 <h4 class="mono">AI &amp; Computer Vision</h4>
@@ -1096,19 +1129,19 @@
                 </span>
               </button>
 
-              <a href="https://github.com/" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <a href="https://github.com/sanjana-an08" target="_blank" rel="noopener noreferrer" class="contact-item">
                 <span class="contact-item__icon mono">GH</span>
                 <span class="contact-item__text">
                   <strong>GitHub</strong>
-                  <span class="mono">github.com/sanjana-an</span>
+                  <span class="mono">github.com/sanjana-an08</span>
                 </span>
               </a>
 
-              <a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer" class="contact-item">
+              <a href="https://www.linkedin.com/in/sanjanaan" target="_blank" rel="noopener noreferrer" class="contact-item">
                 <span class="contact-item__icon mono">IN</span>
                 <span class="contact-item__text">
                   <strong>LinkedIn</strong>
-                  <span class="mono">linkedin.com/in/sanjana-an</span>
+                  <span class="mono">linkedin.com/in/sanjanaan</span>
                 </span>
               </a>
 
@@ -1185,86 +1218,59 @@
           <span class="mono tag tag--violet">CURRICULUM VITAE</span>
           <h3 class="modal-title" id="resume-modal-title">Sanjana A N &mdash; Resume</h3>
           <p class="modal-subtitle mono">
-            B.Sc. CS (AI &amp; Data Science) &middot; KPRCAS, Coimbatore &middot; sanjanaancbe@gmail.com
+            Coimbatore, Tamil Nadu &middot; +91 9385695669 &middot; sanjanaancbe@gmail.com
           </p>
         </div>
         <div class="lightbox-actions">
           <a
-            href="./resume/resume.pdf"
-            download="Sanjana_AN_Resume.pdf"
-            class="btn btn--glass btn--sm"
-          >
-            Download PDF
-          </a>
-          <a
-            href="./resume/resume.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
+            href="./resume/SANJANA%20A%20N%20RESUME.docx"
+            download="SANJANA A N RESUME.docx"
             class="btn btn--primary btn--sm"
           >
-            Open Full PDF &nearr;
+            Download Resume (.DOCX)
           </a>
           <button type="button" class="modal-close lightbox-close" id="resume-modal-close" aria-label="Close resume modal">&times;</button>
         </div>
       </div>
 
-      <div class="resume-modal-tabs" role="tablist" aria-label="Resume view mode">
-        <button
-          type="button"
-          class="filter-pill active"
-          data-resume-tab="summary"
-          role="tab"
-          aria-selected="true"
-        >
-          Interactive Summary
-        </button>
-        <button
-          type="button"
-          class="filter-pill"
-          data-resume-tab="pdf"
-          role="tab"
-          aria-selected="false"
-        >
-          PDF Viewer (./resume/resume.pdf)
-        </button>
-      </div>
-
       <div class="resume-modal-pane" id="resume-pane-summary">
         <div class="resume-drawer-grid">
           <div class="resume-drawer-block">
-            <h4 class="mono">Education</h4>
-            <p><strong>B.Sc. Computer Science with AI &amp; Data Science</strong></p>
-            <p>KPR College of Arts Science and Research, Coimbatore</p>
-          </div>
-          <div class="resume-drawer-block">
-            <h4 class="mono">Technical Skills</h4>
-            <p>Python, C Programming, YOLOv8, OpenCV, PyTorch, Data Analysis, HTML/CSS, Git/GitHub</p>
-          </div>
-          <div class="resume-drawer-block">
-            <h4 class="mono">Research &amp; Book Authorship</h4>
+            <h4 class="mono">Career Objective</h4>
             <p>
-              Peer-reviewed paper in <strong>IJAMRED Vol. 2, Issue 4 (ISSN: 3107-6513)</strong>; Author of the
-              10-chapter reference book <em>The AI Engineer&rsquo;s Handbook</em> (Elite World Record initiative).
+              First-year student specializing in Artificial Intelligence and Data Science with a strong foundation in
+              Python, SQL, and C. Passionate about solving real-world problems through technology and eager to apply
+              technical knowledge in software development and data-driven solutions.
             </p>
           </div>
           <div class="resume-drawer-block">
-            <h4 class="mono">Featured Project &amp; Honors</h4>
+            <h4 class="mono">Education &amp; Technical Skills</h4>
+            <p><strong>B.Sc. Computer Science with AI &amp; Data Science</strong> &mdash; KPR College of Arts, Science and Research, Coimbatore</p>
+            <p>Skills: Python, SQL, C Programming, YOLOv8, OpenCV, PyTorch, Data Analysis, HTML/CSS, Git/GitHub</p>
+          </div>
+          <div class="resume-drawer-block">
+            <h4 class="mono">Publication &amp; Book Authorship</h4>
             <p>
-              Real-Time Fire &amp; Smoke Detection (YOLOv8m, 93.0% mAP@0.5, 6.3 ms/img); NPTEL Elite (IIT Kanpur);
-              98% Distinction with Honor (Puzzle Mania 2026, MSME Govt. of India).
+              <strong>IJAMRED Vol. 2, Issue 4 (July&ndash;August 2026, ISSN: 3107-6513)</strong>: Real-Time Fire and
+              Smoke Detection Using YOLOv8 for Intelligent Indoor Surveillance (6,500 images, flame &amp; smoke classes).
+            </p>
+            <p>
+              Author of <em>The AI Engineer&rsquo;s Handbook</em> (10 chapters, Elite World Record initiative).
+            </p>
+          </div>
+          <div class="resume-drawer-block">
+            <h4 class="mono">Certifications &amp; Participations</h4>
+            <p>
+              NPTEL Elite C (IIT Kanpur, 60%), Simplilearn AI &amp; Python for Data Analysis, Infosys Springboard C
+              (July 2026), Puzzle Mania 2026 (98% Distinction).
+            </p>
+            <p>
+              Paper Presentation (PSGR Krishnammal, July 2026), Ideathon (Kumaraguru, Aug 2026), APEX 26 Mini Project (KPRCAS, Aug 2026).
             </p>
           </div>
         </div>
       </div>
-
-      <div class="lightbox-frame-wrap hidden" id="resume-pane-pdf">
-        <iframe
-          id="resume-pdf-frame"
-          class="lightbox-iframe"
-          title="Sanjana A N Resume PDF Preview"
-          src="about:blank"
-        ></iframe>
-      </div>
+      <p class="lightbox-note mono">Source: ./resume/SANJANA A N RESUME.docx &middot; github.com/sanjana-an08 &middot; linkedin.com/in/sanjanaan</p>
     </div>
   </div>
 
@@ -1298,6 +1304,12 @@
           title="Certificate PDF Proof Preview"
           src="about:blank"
         ></iframe>
+        <img
+          id="cert-img-frame"
+          class="lightbox-image hidden"
+          alt="Certificate Proof Preview"
+          src="data:image/gif;base64,R0lGODlhAQABAAD/ACwAAAAAAQABAAACADs="
+        />
       </div>
       <p class="lightbox-note mono" id="cert-modal-path"></p>
     </div>
@@ -1316,7 +1328,7 @@
           type="text"
           id="cmd-input"
           class="cmd-input"
-          placeholder="Type a section or action (e.g., Projects, Book, resume.pdf, nexatech.pdf)..."
+          placeholder="Type a section or action (e.g., Projects, Book, Resume, nexatech.pdf)..."
           autocomplete="off"
           spellcheck="false"
         />

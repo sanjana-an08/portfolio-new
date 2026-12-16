@@ -515,6 +515,7 @@ function initCertLightbox() {
   const metaEl = document.getElementById("cert-modal-meta");
   const fullPdfLink = document.getElementById("cert-full-pdf-link");
   const pdfFrame = document.getElementById("cert-pdf-frame");
+  const imgFrame = document.getElementById("cert-img-frame");
   const pathEl = document.getElementById("cert-modal-path");
 
   if (!modal || !pdfFrame || !fullPdfLink) return;
@@ -524,49 +525,64 @@ function initCertLightbox() {
       issuer: "NPTEL ELITE – IIT KANPUR",
       title: "Introduction to Programming in C",
       meta: "NPTEL Elite Certification · Score: 60% · ID: NOC26CS113S353801612",
-      pdf: "./proofs/NOC26CS113S353801612.pdf",
+      file: "./proofs/NOC26CS113S353801612.pdf",
+      type: "pdf",
     },
     "simplilearn-ai": {
       issuer: "SIMPLILEARN SKILLUP",
       title: "Introduction to Artificial Intelligence",
       meta: "Certificate ID: 10543862 · Simplilearn SkillUP",
-      pdf: "./proofs/3667_10543862.pdf",
+      file: "./proofs/3667_10543862.pdf",
+      type: "pdf",
     },
     "simplilearn-py": {
       issuer: "SIMPLILEARN SKILLUP",
       title: "Python for Data Analysis",
-      meta: "Certificate ID: 10543400 · Simplilearn SkillUP",
-      pdf: "./proofs/7747_10543400.pdf",
+      meta: "Certificate ID: 10543400 · Simplilearn SkillUP · August 2026",
+      file: "./proofs/7747_10543400.pdf",
+      type: "pdf",
     },
     "infosys-c": {
       issuer: "INFOSYS SPRINGBOARD",
       title: "C Programming Course",
-      meta: "Infosys Springboard Verified Completion",
-      pdf: "./proofs/Infosys.pdf",
+      meta: "Infosys Springboard Verified Completion · July 2026",
+      file: "./proofs/Infosys.pdf",
+      type: "pdf",
     },
     "ijamred-pub": {
       issuer: "IJAMRED JOURNAL",
       title: "IJAMRED Certificate of Publication",
       meta: "Vol. 2, Issue 4 · July–August 2026 · ISSN: 3107-6513",
-      pdf: "./proofs/IJAMRED-V2I4P69-4.pdf",
+      file: "./proofs/IJAMRED-V2I4P69-4.pdf",
+      type: "pdf",
     },
     "puzzle-mania": {
       issuer: "MSME GOVT. OF INDIA",
       title: "Certificate of Merit – Puzzle Mania 2026",
       meta: "98% Distinction with Honor · MSME Government of India",
-      pdf: "./proofs/Arivu_Nest_Certificate_Puzzle_Mania_SANJANA_A_N.pdf",
+      file: "./proofs/Arivu_Nest_Certificate_Puzzle_Mania_SANJANA_A_N.pdf",
+      type: "pdf",
     },
     "apex-26": {
       issuer: "KPRCAS · COIMBATORE",
       title: "APEX 26 – Intra-Collegiate Mini Project",
-      meta: "KPR College of Arts Science and Research · Page 39",
-      pdf: "./proofs/MINI PROJECT 2.pdf#page=39",
+      meta: "KPR College of Arts Science and Research · August 2026 · Page 39",
+      file: "./proofs/MINI PROJECT 2.pdf#page=39",
+      type: "pdf",
     },
     "framefest-26": {
       issuer: "PIX CLUB · KPRCAS",
       title: "FRAMEFEST 26 – World Photography Day Exhibition",
       meta: "Pix Club · KPR College of Arts Science and Research",
-      pdf: "./proofs/SANJANA_A_N_Certificate.pdf",
+      file: "./proofs/SANJANA_A_N_Certificate.pdf",
+      type: "pdf",
+    },
+    "ideathon-clash": {
+      issuer: "KUMARAGURU INSTITUTIONS",
+      title: "Semmozhi CLASH – Ideathon (Certificate of Participation)",
+      meta: "Kumaraguru Kanitamil Peravai · 14 August 2026",
+      file: "./proofs/WhatsApp Image 2026-12-12 at 1.07.25 PM.jpeg",
+      type: "image",
     },
   };
 
@@ -577,14 +593,30 @@ function initCertLightbox() {
     if (!cert) return;
 
     lastTrigger = triggerEl;
-    const encodedPdf = encodeURI(cert.pdf);
+    const encodedPath = encodeURI(cert.file);
 
     issuerEl.textContent = cert.issuer;
     titleEl.textContent = cert.title;
     metaEl.textContent = cert.meta;
-    fullPdfLink.setAttribute("href", encodedPdf);
-    pdfFrame.setAttribute("src", encodedPdf);
-    if (pathEl) pathEl.textContent = `Source: ${cert.pdf}`;
+    fullPdfLink.setAttribute("href", encodedPath);
+    fullPdfLink.textContent =
+      cert.type === "image" ? "Download / Open Full Image ↗" : "Download / Open Full PDF ↗";
+
+    if (cert.type === "image" && imgFrame) {
+      pdfFrame.classList.add("hidden");
+      pdfFrame.setAttribute("src", "about:blank");
+      imgFrame.setAttribute("src", encodedPath);
+      imgFrame.setAttribute("alt", `${cert.title} proof`);
+      imgFrame.classList.remove("hidden");
+    } else {
+      if (imgFrame) {
+        imgFrame.classList.add("hidden");
+      }
+      pdfFrame.classList.remove("hidden");
+      pdfFrame.setAttribute("src", encodedPath);
+    }
+
+    if (pathEl) pathEl.textContent = `Source: ${cert.file}`;
 
     modal.classList.remove("hidden");
     closeBtn.focus();
@@ -593,6 +625,7 @@ function initCertLightbox() {
   function closeLightbox() {
     modal.classList.add("hidden");
     pdfFrame.setAttribute("src", "about:blank");
+    if (imgFrame) imgFrame.classList.add("hidden");
     if (lastTrigger && typeof lastTrigger.focus === "function") {
       lastTrigger.focus();
       lastTrigger = null;
@@ -622,41 +655,19 @@ function initCertLightbox() {
 function initResumeModal() {
   const modal = document.getElementById("resume-modal");
   const closeBtn = document.getElementById("resume-modal-close");
-  const tabs = document.querySelectorAll("[data-resume-tab]");
-  const summaryPane = document.getElementById("resume-pane-summary");
-  const pdfPane = document.getElementById("resume-pane-pdf");
-  const pdfFrame = document.getElementById("resume-pdf-frame");
 
-  if (!modal || !summaryPane || !pdfPane || !pdfFrame) return;
+  if (!modal) return;
 
   let lastTrigger = null;
 
-  function setTab(tabName) {
-    tabs.forEach((tab) => {
-      const active = tab.dataset.resumeTab === tabName;
-      tab.classList.toggle("active", active);
-      tab.setAttribute("aria-selected", String(active));
-    });
-
-    const isPdf = tabName === "pdf";
-    summaryPane.classList.toggle("hidden", isPdf);
-    pdfPane.classList.toggle("hidden", !isPdf);
-
-    if (isPdf && pdfFrame.getAttribute("src") !== "./resume/resume.pdf") {
-      pdfFrame.setAttribute("src", "./resume/resume.pdf");
-    }
-  }
-
   function openResumeModal(triggerEl) {
     lastTrigger = triggerEl;
-    setTab("summary");
     modal.classList.remove("hidden");
     if (closeBtn) closeBtn.focus();
   }
 
   function closeResumeModal() {
     modal.classList.add("hidden");
-    pdfFrame.setAttribute("src", "about:blank");
     if (lastTrigger && typeof lastTrigger.focus === "function") {
       lastTrigger.focus();
       lastTrigger = null;
@@ -665,10 +676,6 @@ function initResumeModal() {
 
   document.querySelectorAll(".open-resume-modal").forEach((btn) => {
     btn.addEventListener("click", () => openResumeModal(btn));
-  });
-
-  tabs.forEach((tab) => {
-    tab.addEventListener("click", () => setTab(tab.dataset.resumeTab));
   });
 
   if (closeBtn) {
@@ -843,8 +850,8 @@ function initCommandPalette() {
       badge: "04",
       badgeType: "nav",
       title: "Certificates",
-      desc: "8 verified credentials (NPTEL Elite, Simplilearn, Infosys, IJAMRED, MSME, APEX 26, FRAMEFEST 26)",
-      keywords: "certificates credentials nptel elite iit kanpur simplilearn infosys puzzle mania apex 26 framefest 26",
+      desc: "9 verified credentials (NPTEL Elite, Simplilearn, Infosys, IJAMRED, MSME, APEX 26, FRAMEFEST 26, Ideathon)",
+      keywords: "certificates credentials nptel elite iit kanpur simplilearn infosys puzzle mania apex 26 framefest 26 ideathon kumaraguru",
       hint: "Jump",
       run: () => jumpToTarget("#certificates"),
     },
@@ -882,15 +889,15 @@ function initCommandPalette() {
       run: () => jumpToTarget("#contact"),
     },
     {
-      id: "open-resume-pdf",
+      id: "open-resume-docx",
       group: "Quick Actions",
-      badge: "PDF",
+      badge: "DOCX",
       badgeType: "file",
-      title: "Open Resume PDF",
-      desc: "Open ./resume/resume.pdf directly in a new tab",
-      keywords: "open resume pdf cv download file ./resume/resume.pdf",
-      hint: "./resume/resume.pdf",
-      run: () => openAsset("./resume/resume.pdf", "Opening resume.pdf..."),
+      title: "Download Resume (DOCX)",
+      desc: "Open/download ./resume/SANJANA A N RESUME.docx",
+      keywords: "open resume docx cv download file SANJANA A N RESUME.docx",
+      hint: "SANJANA A N RESUME.docx",
+      run: () => openAsset(encodeURI("./resume/SANJANA A N RESUME.docx"), "Downloading SANJANA A N RESUME.docx..."),
     },
     {
       id: "open-nexatech-pdf",
@@ -898,10 +905,10 @@ function initCommandPalette() {
       badge: "PDF",
       badgeType: "file",
       title: "Open NexaTech Research Paper",
-      desc: "Open ./papers/nexatech.pdf directly in a new tab",
-      keywords: "open paper pdf nexatech research ijamred ./papers/nexatech.pdf",
-      hint: "./papers/nexatech.pdf",
-      run: () => openAsset("./papers/nexatech.pdf", "Opening nexatech.pdf..."),
+      desc: "Open ./paper/nexatech.pdf directly in a new tab",
+      keywords: "open paper pdf nexatech research ijamred ./paper/nexatech.pdf",
+      hint: "./paper/nexatech.pdf",
+      run: () => openAsset("./paper/nexatech.pdf", "Opening nexatech.pdf..."),
     },
     {
       id: "open-pub-cert-pdf",
